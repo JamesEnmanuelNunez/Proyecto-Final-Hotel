@@ -13,9 +13,12 @@ almacenados, notificaciones por correo y reportes con indicadores y gráficos.
 | Fase | Contenido | Estado |
 |---|---|---|
 | 0 | Script SQL + procedimientos + batería de pruebas | ✅ completo |
-| 1 | Solución C# en capas, login, usuarios, habitaciones | ⬜ pendiente |
-| 2 | Reservas: crear, reprogramar, cancelar, completar | ⬜ pendiente |
-| 3 | Correo + reportes con gráficos | ⬜ pendiente |
+| 1 | Backend en capas: Entities, DAL, BL, login, usuarios, habitaciones | ✅ completo |
+| 1 | Formularios: login, principal, usuarios, habitaciones | 🔨 a cargo del frontend |
+| 2 | Backend de reservas: crear, reprogramar, cancelar, completar | ✅ completo |
+| 2 | Formulario de reservas | 🔨 a cargo del frontend |
+| 3 | Backend de correo + reportes con indicadores y agrupaciones | ✅ completo |
+| 3 | Formularios de reportes y gráficos | 🔨 a cargo del frontend |
 | 4 | Congelamiento, zip y video | ⬜ pendiente |
 
 La documentación de lógica (`docs/01-logica-del-proyecto.md`) es la fuente única de verdad: si el código
@@ -82,8 +85,16 @@ Proyecto-Final-Hotel/
 │   ├── 02-diseno-tecnico.md             arquitectura, patrones, formularios, guion del video
 │   ├── 03-auditoria-externa.md          revisión independiente y hallazgos aplicados
 │   ├── 04-analisis-de-requisitos.md     lectura crítica del enunciado
-│   └── 05-variante-airbnb.md            alternativa evaluada y descartada
-└── src/                                 solución Visual Studio (fase 1 en adelante)
+│   ├── 05-variante-airbnb.md            alternativa evaluada y descartada
+│   ├── 06-requisitos-del-profesor.md    enunciado oficial guardado como checklist
+│   └── 07-contrato-backend.md           API y App.config para conectar los formularios
+├── src/
+│   ├── ReservasHotel.Backend.sln
+│   ├── ReservasHotel.Entities/          POCO, resultados y sesión
+│   ├── ReservasHotel.DAL/               repositorios, Factory y conexión
+│   ├── ReservasHotel.BL/                reglas, permisos, hash, correo y reportes
+│   ├── ReservasHotel.Tests/             pruebas unitarias e integración
+│   └── App.config.ejemplo               conexión SQL Server y SMTP
 ```
 
 Cuando exista la solución, el `.gitignore` ya excluye `bin/`, `obj/`, `.vs/` y los archivos de
@@ -91,7 +102,7 @@ usuario, que es justo lo que pide la entrega.
 
 ---
 
-## Arquitectura (fase 1)
+## Arquitectura
 
 ```
 UI (Frm...)  →  BL (servicios, reglas, permisos)  →  DAL (Repository + Factory)  →  sp_* en SQL Server
@@ -102,7 +113,26 @@ UI (Frm...)  →  BL (servicios, reglas, permisos)  →  DAL (Repository + Facto
 - **Repository:** `IUsuarioRepository`, `IServicioRepository`, `IReservaRepository`.
 - **Factory:** `RepositorioFactory`, punto único de creación.
 - **Singleton:** `SesionActual` y `Configuracion` (nunca una `SqlConnection` global).
-- **Prueba de la separación:** `grep -rn "SqlConnection\|System.Data.SqlClient" src/*.UI/` debe devolver 0.
+- **Prueba de la separación:** `grep -rn "SqlConnection\|System.Data.SqlClient" src/ReservasHotel.UI/` debe devolver 0.
+
+### Compilar y probar el backend
+
+Requisito: .NET SDK 8 o superior (Visual Studio 2022 lo incluye). La UI sigue siendo
+**.NET Framework 4.8**.
+
+```bat
+dotnet build src\ReservasHotel.Backend.sln
+dotnet test  src\ReservasHotel.Backend.sln
+```
+
+La prueba de integración solo se ejecuta si existe la variable de entorno
+`RESERVAS_HOTEL_CONNECTION`; no modifica la base si no está definida.
+
+### Conectar los formularios
+
+La API completa para la UI (servicios, sesión, resultados, grid, gráficos y `App.config`) está en
+`docs/07-contrato-backend.md`. El proyecto UI solo debe referenciar **Entities** y **BL**; nunca
+debe importar `System.Data.SqlClient` ni escribir SQL.
 
 ---
 

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copie este archivo como App.config del proyecto ReservasHotel.UI y ajuste los valores. -->
+<configuration>
+  <connectionStrings>
+    <add name="ReservasHotel"
+         connectionString="Data Source=.\SQLEXPRESS;Initial Catalog=ReservasHotel;Integrated Security=True;"
+         providerName="System.Data.SqlClient" />
+  </connectionStrings>
+
+  <appSettings>
+    <!-- Papercut: host local y puerto 25. Para Gmail/Outlook use sus datos. -->
+    <add key="smtpHost" value="localhost" />
+    <add key="smtpPuerto" value="25" />
+    <add key="smtpSsl" value="false" />
+    <add key="smtpUsuario" value="" />
+    <add key="smtpClave" value="" />
+    <add key="correoRemitente" value="reservas@gestion.test" />
+  </appSettings>
+</configuration>

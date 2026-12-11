@@ -4,8 +4,8 @@
 **Decisión tomada:** dominio **hotel** con **el esquema exacto del profesor**: 3 tablas, las
 columnas que él definió y nada más.
 **Artefactos generados:**
-- `2026-12-09_ReservasHotel_script.sql` — crea la base de datos completa (tablas, índices, 16 SPs, semilla)
-- `2026-12-09_ReservasHotel_pruebas.sql` — batería de 13 pruebas de los procedimientos
+- `sql/01-ReservasHotel-script.sql` — crea la base de datos completa (tablas, índices, 16 SPs, semilla)
+- `sql/02-ReservasHotel-pruebas.sql` — batería de 20 comprobaciones de los procedimientos
 - `2026-12-09_analisis_proyecto_final_programacion.md` — análisis de requisitos y riesgos
 - ~~`2026-12-09_variante_airbnb_hotel.md`~~ — descartado: proponía 2 columnas extra
 
@@ -223,7 +223,7 @@ Detalles del `DataGridView` (los 2 puntos de UI): `ReadOnly = true`, `FullRowSel
 
 1. Abrir `2026-12-09_ReservasHotel_script.sql` → F5. Al final debe imprimir el resumen y no mostrar
    ningún error en rojo.
-2. Abrir `2026-12-09_ReservasHotel_pruebas.sql` → F5. Deben salir **13 pruebas**: 11 `OK`, el reporte
+2. Abrir `sql/02-ReservasHotel-pruebas.sql` → F5. Deben salir **20 comprobaciones `OK`**, el reporte
    con sus filas y la limpieza final. Cualquier `FALLA` indica un procedimiento mal escrito.
 3. `SELECT * FROM dbo.Reservas` → 7 filas de semilla (3 noches de la Doble, 1 cancelada, 1 Suite
    Presidencial, 1 salón, 1 Suite Junior completada).

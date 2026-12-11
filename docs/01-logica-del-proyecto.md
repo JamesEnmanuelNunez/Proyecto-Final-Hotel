@@ -381,7 +381,7 @@ mientras hay una operación en curso.
 
 | Fase | Horas | Artefacto | Criterio de aceptación |
 |---|---|---|---|
-| 0 | 1 h | `.sql` corregido + batería ejecutable | 17 pruebas en `OK` en SSMS sobre base limpia; reejecución del script sin errores |
+| 0 | 1 h | `.sql` corregido + batería ejecutable | 20 comprobaciones en `OK` en SSMS sobre base limpia; reejecución del script sin errores |
 | 1 | 8 h | Solución de 4 proyectos, login, usuarios, habitaciones | `grep` de SQL en UI vacío; los dos usuarios semilla entran; roles e inactivos correctos |
 | 2 | 10 h | `FrmReservas` con reservar/reprogramar/cancelar/completar | Choque bloqueado, cancelada libera, reprogramación no choca consigo misma, Cliente no toca reservas ajenas |
 | 3 | 8 h | `CorreoService` + `FrmReportes` | Correo visible en Papercut; fallo SMTP no revierte; totales del grid cuadran con los indicadores |

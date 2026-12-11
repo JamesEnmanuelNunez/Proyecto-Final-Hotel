@@ -1,1 +1,16 @@
-src: pendiente (fase 1)
+# Solución del backend
+
+Esta carpeta contiene la solución del backend, lista para que el proyecto de Windows Forms la
+referencie.
+
+- `ReservasHotel.Backend.sln`: solución de bibliotecas.
+- `ReservasHotel.Entities`: entidades, resultados, sesión y reportes.
+- `ReservasHotel.DAL`: repositorios, Factory y conexión a SQL Server.
+- `ReservasHotel.BL`: reglas de negocio, permisos, hash, correo y reportes.
+- `ReservasHotel.Tests`: pruebas unitarias y de integración.
+- `App.config.ejemplo`: conexión SQL Server y configuración SMTP que debe copiarse al proyecto UI.
+
+Compatibilidad: **.NET Framework 4.8** para la UI. Las bibliotecas también compilan para .NET 8
+con el fin de ejecutar las pruebas automatizadas.
+
+Documentación para conectar los formularios: `docs/07-contrato-backend.md`.
