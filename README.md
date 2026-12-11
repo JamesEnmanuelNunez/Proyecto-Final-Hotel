@@ -1,0 +1,115 @@
+# Proyecto Final — Sistema de Reservas de Hotel
+
+Aplicación de escritorio **C# Windows Forms + SQL Server** para la gestión de reservas de habitaciones:
+login con roles, CRUD de habitaciones y usuarios, control estricto de disponibilidad por procedimientos
+almacenados, notificaciones por correo y reportes con indicadores y gráficos.
+
+**Entrega:** sábado 12 de diciembre de 2026.
+
+---
+
+## Estado
+
+| Fase | Contenido | Estado |
+|---|---|---|
+| 0 | Script SQL + procedimientos + batería de pruebas | ✅ completo |
+| 1 | Solución C# en capas, login, usuarios, habitaciones | ⬜ pendiente |
+| 2 | Reservas: crear, reprogramar, cancelar, completar | ⬜ pendiente |
+| 3 | Correo + reportes con gráficos | ⬜ pendiente |
+| 4 | Congelamiento, zip y video | ⬜ pendiente |
+
+La documentación de lógica (`docs/01-logica-del-proyecto.md`) es la fuente única de verdad: si el código
+y el documento no coinciden, el documento manda y el código se corrige.
+
+---
+
+## Puesta en marcha de la base de datos
+
+Requisitos: SQL Server Express, Developer o Standard; SSMS o `sqlcmd`.
+
+```bat
+:: 1) Crear todo: base, tablas, restricciones, SPs y datos de prueba
+sqlcmd -S .\SQLEXPRESS -E -i sql\01-ReservasHotel-script.sql
+
+:: 2) Verificar el comportamiento (19 comprobaciones)
+sqlcmd -S .\SQLEXPRESS -E -i sql\02-ReservasHotel-pruebas.sql
+```
+
+El script es **reejecutable**: borra y recrea `ReservasHotel` desde cero, así que se puede correr
+las veces que haga falta sin limpiar nada a mano.
+
+### Usuarios de prueba
+
+| Rol | Correo | Contraseña |
+|---|---|---|
+| Administrador | `admin@gestion.test` | `Admin123` |
+| Cliente | `cliente@gestion.test` | `Cliente123` |
+
+Las contraseñas se guardan como `SHA-256` en hexadecimal mayúsculas. El script inserta los hashes ya
+calculados y la capa de negocio usa exactamente el mismo algoritmo.
+
+### Datos sembrados
+
+5 habitaciones (Suite Junior, Habitación Doble, Habitación Sencilla, Suite Presidencial, Salón de
+eventos) y 5 reservas de ejemplo en estados distintos, para que los reportes y los gráficos tengan
+contenido desde la primera ejecución.
+
+---
+
+## Decisiones que sostienen el diseño
+
+1. **Una fila de `Servicios` es una unidad reservable.** Una reserva ocupa esa unidad durante
+   `Servicios.Duración` minutos; en hotel, 1440 minutos = una noche.
+2. **El fin de la reserva no se almacena:** se calcula con `DATEADD(MINUTE, Duracion, FechaHora)`.
+   Así el esquema del enunciado queda intacto.
+3. **La disponibilidad se valida en el procedimiento almacenado**, dentro de una transacción y con
+   `UPDLOCK`, no en el formulario: la regla no se puede saltar llamando al SP directamente.
+4. **Cancelar libera el rango** sin borrar la fila; el historial y los reportes dependen de ella.
+5. **El esquema del profesor no se modifica.** Todo lo que no cabe (noches múltiples, capacidad de
+   grupo) se resuelve en la capa de negocio y se documenta como limitación.
+
+---
+
+## Estructura
+
+```
+Proyecto-Final-Hotel/
+├── sql/
+│   ├── 01-ReservasHotel-script.sql      base, tablas, 13 SPs, semilla
+│   └── 02-ReservasHotel-pruebas.sql     19 comprobaciones de los SPs
+├── docs/
+│   ├── 01-logica-del-proyecto.md        reglas, estados, disponibilidad, errores
+│   ├── 02-diseno-tecnico.md             arquitectura, patrones, formularios, guion del video
+│   ├── 03-auditoria-externa.md          revisión independiente y hallazgos aplicados
+│   ├── 04-analisis-de-requisitos.md     lectura crítica del enunciado
+│   └── 05-variante-airbnb.md            alternativa evaluada y descartada
+└── src/                                 solución Visual Studio (fase 1 en adelante)
+```
+
+Cuando exista la solución, el `.gitignore` ya excluye `bin/`, `obj/`, `.vs/` y los archivos de
+usuario, que es justo lo que pide la entrega.
+
+---
+
+## Arquitectura (fase 1)
+
+```
+UI (Frm...)  →  BL (servicios, reglas, permisos)  →  DAL (Repository + Factory)  →  sp_* en SQL Server
+                                  ↓
+                          Entities (POCO + SesionActual)
+```
+
+- **Repository:** `IUsuarioRepository`, `IServicioRepository`, `IReservaRepository`.
+- **Factory:** `RepositorioFactory`, punto único de creación.
+- **Singleton:** `SesionActual` y `Configuracion` (nunca una `SqlConnection` global).
+- **Prueba de la separación:** `grep -rn "SqlConnection\|System.Data.SqlClient" src/*.UI/` debe devolver 0.
+
+---
+
+## Checklist de entrega
+
+- [x] Repositorio con el código y la documentación
+- [x] Script `.sql` reproducible de principio a fin
+- [ ] Solución C# compilando sin warnings
+- [ ] Zip sin `bin/` ni `obj/` (o enlace a este repositorio con acceso habilitado)
+- [ ] Video de 6–7 minutos con login por rol, reserva, choque bloqueado, cancelación, correo y reporte
