@@ -31,7 +31,7 @@ Requisitos: SQL Server Express, Developer o Standard; SSMS o `sqlcmd`.
 :: 1) Crear todo: base, tablas, restricciones, SPs y datos de prueba
 sqlcmd -S .\SQLEXPRESS -E -i sql\01-ReservasHotel-script.sql
 
-:: 2) Verificar el comportamiento (19 comprobaciones)
+:: 2) Verificar el comportamiento (20 comprobaciones)
 sqlcmd -S .\SQLEXPRESS -E -i sql\02-ReservasHotel-pruebas.sql
 ```
 
@@ -76,7 +76,7 @@ contenido desde la primera ejecución.
 Proyecto-Final-Hotel/
 ├── sql/
 │   ├── 01-ReservasHotel-script.sql      base, tablas, 13 SPs, semilla
-│   └── 02-ReservasHotel-pruebas.sql     19 comprobaciones de los SPs
+│   └── 02-ReservasHotel-pruebas.sql     20 comprobaciones de los SPs
 ├── docs/
 │   ├── 01-logica-del-proyecto.md        reglas, estados, disponibilidad, errores
 │   ├── 02-diseno-tecnico.md             arquitectura, patrones, formularios, guion del video

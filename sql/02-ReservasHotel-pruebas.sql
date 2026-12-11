@@ -2,7 +2,7 @@
    BATERÍA DE PRUEBAS - Procedimientos almacenados (ReservasHotel)
    Ejecutar DESPUÉS del script principal:  sqlcmd -S .\SQLEXPRESS -E -i 02_..._pruebas.sql
    Cada sección imprime OK o FALLA. Al final borra las reservas creadas: la semilla queda intacta.
-   Resultado esperado: 19 líneas 'OK' y ninguna 'FALLA'.
+   Resultado esperado: 20 líneas 'OK' y ninguna 'FALLA'.
    Nota T-SQL: un procedimiento NO se puede usar como tabla en un FROM
    (SELECT * FROM dbo.sp_X ... es error de sintaxis). Se usa INSERT ... EXEC en una tabla
    variable cuya estructura coincide con el result set del procedimiento.
@@ -21,6 +21,23 @@ DECLARE @HashOK VARCHAR(64) = CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', CONVERT
 DECLARE @HashKO VARCHAR(64) = CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', CONVERT(VARCHAR(100), 'otra')), 2);
 DECLARE @Creadas TABLE (IdReserva INT);
 DECLARE @R1 INT, @R2 INT;
+
+-- Las funciones no se pueden pasar directamente como argumento de EXEC;
+-- se calculan una vez en variables y se reutilizan en las pruebas.
+DECLARE @Dia40    DATETIME = DATEADD(DAY, 40, @Hoy);
+DECLARE @Dia41    DATETIME = DATEADD(DAY, 41, @Hoy);
+DECLARE @Dia50    DATETIME = DATEADD(DAY, 50, @Hoy);
+DECLARE @Dia60    DATETIME = DATEADD(DAY, 60, @Hoy);
+DECLARE @Dia70    DATETIME = DATEADD(DAY, 70, CAST(@Hoy AS DATETIME));
+DECLARE @Dia80    DATETIME = DATEADD(DAY, 80, @Hoy);
+DECLARE @Dia90    DATETIME = DATEADD(DAY, 90, @Hoy);
+DECLARE @Ayer     DATETIME = DATEADD(DAY, -1, @Hoy);
+DECLARE @Hace5    DATETIME = DATEADD(DAY, -5, @Hoy);
+DECLARE @Salon09  DATETIME = DATEADD(HOUR, 9, @Dia70);
+DECLARE @Salon15  DATETIME = DATEADD(HOUR, 15, @Dia70);
+DECLARE @Salon0930 DATETIME = DATEADD(MINUTE, 570, @Dia70);
+DECLARE @RepDesde DATE = DATEADD(DAY, -60, @Hoy);
+DECLARE @RepHasta DATE = DATEADD(DAY, 90, @Hoy);
 
 PRINT '========== 1. LOGIN ==========';
 DECLARE @Login TABLE (IdUsuario INT, Nombre NVARCHAR(100), Correo NVARCHAR(120), Rol NVARCHAR(20), Estado BIT);
@@ -42,7 +59,7 @@ ELSE
 PRINT '========== 3. RESERVA EXITOSA ==========';
 BEGIN TRY
     EXEC dbo.sp_RegistrarReserva @IdUsuario = @IdCli, @IdServicio = @Hab,
-                                 @FechaHora = DATEADD(DAY, 40, @Hoy), @IdReservaCreada = @R1 OUTPUT;
+                                 @FechaHora = @Dia40, @IdReservaCreada = @R1 OUTPUT;
     INSERT INTO @Creadas VALUES (@R1);
     PRINT 'OK   Reserva creada con IdReserva = ' + CAST(@R1 AS VARCHAR(10)) + '.';
 END TRY
@@ -54,7 +71,7 @@ END CATCH
 PRINT '========== 4. CONFLICTO: MISMA FECHA, MISMA HABITACIÓN ==========';
 BEGIN TRY
     EXEC dbo.sp_RegistrarReserva @IdUsuario = @IdCli, @IdServicio = @Hab,
-                                 @FechaHora = DATEADD(DAY, 40, @Hoy), @IdReservaCreada = @R2 OUTPUT;
+                                 @FechaHora = @Dia40, @IdReservaCreada = @R2 OUTPUT;
     PRINT 'FALLA: se permitió una segunda reserva en la misma fecha (error 50005 esperado).';
 END TRY
 BEGIN CATCH
@@ -65,7 +82,7 @@ END CATCH
 PRINT '========== 5. TURNOVER: DÍA SIGUIENTE (SALIDA/ENTRADA) ==========';
 BEGIN TRY
     EXEC dbo.sp_RegistrarReserva @IdUsuario = @IdCli, @IdServicio = @Hab,
-                                 @FechaHora = DATEADD(DAY, 41, @Hoy), @IdReservaCreada = @R2 OUTPUT;
+                                 @FechaHora = @Dia41, @IdReservaCreada = @R2 OUTPUT;
     INSERT INTO @Creadas VALUES (@R2);
     PRINT 'OK   Se permitió reservar el día siguiente (IdReserva = ' + CAST(@R2 AS VARCHAR(10)) + ').';
 END TRY
@@ -77,7 +94,7 @@ END CATCH
 PRINT '========== 6. FECHA EN EL PASADO ==========';
 BEGIN TRY
     EXEC dbo.sp_RegistrarReserva @IdUsuario = @IdCli, @IdServicio = @Hab,
-                                 @FechaHora = DATEADD(DAY, -1, @Hoy);
+                                 @FechaHora = @Ayer;
     PRINT 'FALLA: se permitió reservar en el pasado (error 50003 esperado).';
 END TRY
 BEGIN CATCH
@@ -90,7 +107,7 @@ BEGIN TRY
     EXEC dbo.sp_CambiarEstadoServicio @IdServicio = @Hab, @Estado = 0;
     BEGIN TRY
         EXEC dbo.sp_RegistrarReserva @IdUsuario = @IdCli, @IdServicio = @Hab,
-                                     @FechaHora = DATEADD(DAY, 60, @Hoy);
+                                     @FechaHora = @Dia60;
         PRINT 'FALLA: se permitió reservar un servicio inactivo (error 50001 esperado).';
     END TRY
     BEGIN CATCH
@@ -105,7 +122,7 @@ END CATCH
 
 PRINT '========== 8. REPROGRAMAR A FECHA OCUPADA ==========';
 BEGIN TRY
-    EXEC dbo.sp_ModificarReserva @IdReserva = @R1, @NuevaFechaHora = DATEADD(DAY, 41, @Hoy);
+    EXEC dbo.sp_ModificarReserva @IdReserva = @R1, @NuevaFechaHora = @Dia41;
     PRINT 'FALLA: se reprogramó sobre una fecha ocupada (error 50005 esperado).';
 END TRY
 BEGIN CATCH
@@ -115,9 +132,9 @@ END CATCH
 
 PRINT '========== 9. REPROGRAMAR A FECHA LIBRE ==========';
 BEGIN TRY
-    EXEC dbo.sp_ModificarReserva @IdReserva = @R1, @NuevaFechaHora = DATEADD(DAY, 50, @Hoy);
+    EXEC dbo.sp_ModificarReserva @IdReserva = @R1, @NuevaFechaHora = @Dia50;
     IF EXISTS (SELECT 1 FROM dbo.Reservas WHERE IdReserva = @R1
-                 AND FechaHora = DATEADD(DAY, 50, @Hoy) AND Estado = 'Confirmada')
+                 AND FechaHora = @Dia50 AND Estado = 'Confirmada')
         PRINT 'OK   Reprogramación aplicada y validada.';
     ELSE
         PRINT 'FALLA: la reprogramación no se aplicó.';
@@ -129,7 +146,7 @@ END CATCH
 
 PRINT '========== 10. REPROGRAMAR A SU MISMA FECHA (NO CHOQUE CONSIGO MISMA) ==========';
 BEGIN TRY
-    EXEC dbo.sp_ModificarReserva @IdReserva = @R1, @NuevaFechaHora = DATEADD(DAY, 50, @Hoy);
+    EXEC dbo.sp_ModificarReserva @IdReserva = @R1, @NuevaFechaHora = @Dia50;
     PRINT 'OK   La reserva no se detecta a sí misma como conflicto.';
 END TRY
 BEGIN CATCH
@@ -143,7 +160,7 @@ BEGIN TRY
 
     DECLARE @Nueva INT;
     EXEC dbo.sp_RegistrarReserva @IdUsuario = @IdCli, @IdServicio = @Hab,
-                                 @FechaHora = DATEADD(DAY, 41, @Hoy), @IdReservaCreada = @Nueva OUTPUT;
+                                 @FechaHora = @Dia41, @IdReservaCreada = @Nueva OUTPUT;
     INSERT INTO @Creadas VALUES (@Nueva);
     PRINT 'OK   Tras cancelar, la misma fecha quedó libre y se pudo reservar (IdReserva = '
           + CAST(@Nueva AS VARCHAR(10)) + ').';
@@ -169,10 +186,11 @@ DECLARE @Rep TABLE (IdReserva INT, FechaHora DATETIME, FechaHoraFin DATETIME, Id
                     Servicio NVARCHAR(100), Precio DECIMAL(10,2), Duracion INT, Estado NVARCHAR(20),
                     Ingreso DECIMAL(10,2));
 INSERT INTO @Rep EXEC dbo.sp_ReporteReservas
-     @IdUsuario = NULL, @FechaInicio = DATEADD(DAY, -60, @Hoy), @FechaFin = DATEADD(DAY, 90, @Hoy), @Estado = NULL;
+     @IdUsuario = NULL, @FechaInicio = @RepDesde, @FechaFin = @RepHasta, @Estado = NULL;
 
-IF EXISTS (SELECT 1 FROM @Rep)
-    PRINT 'OK   El reporte devolvió ' + CAST((SELECT COUNT(*) FROM @Rep) AS VARCHAR(10)) + ' filas con detalle completo.';
+DECLARE @TotalReporte INT = (SELECT COUNT(*) FROM @Rep);
+IF @TotalReporte > 0
+    PRINT 'OK   El reporte devolvió ' + CAST(@TotalReporte AS VARCHAR(10)) + ' filas con detalle completo.';
 ELSE
     PRINT 'FALLA: el reporte no devolvió filas.';
 
@@ -195,7 +213,7 @@ PRINT '========== 14. SERVICIO POR HORAS: DOS RESERVAS EL MISMO DÍA =========='
 BEGIN TRY
     DECLARE @H1 INT, @H2 INT;
     EXEC dbo.sp_RegistrarReserva @IdUsuario = @IdCli, @IdServicio = @Salon,
-                                 @FechaHora = DATEADD(HOUR, 9, DATEADD(DAY, 70, CAST(@Hoy AS DATETIME))),
+                                 @FechaHora = @Salon09,
                                  @IdReservaCreada = @H1 OUTPUT;
     INSERT INTO @Creadas VALUES (@H1);
     PRINT 'OK   Salón reservado a las 09:00 (IdReserva = ' + CAST(@H1 AS VARCHAR(10)) + ').';
@@ -207,7 +225,7 @@ END CATCH
 BEGIN TRY
     DECLARE @H3 INT;
     EXEC dbo.sp_RegistrarReserva @IdUsuario = @IdCli, @IdServicio = @Salon,
-                                 @FechaHora = DATEADD(HOUR, 15, DATEADD(DAY, 70, CAST(@Hoy AS DATETIME))),
+                                 @FechaHora = @Salon15,
                                  @IdReservaCreada = @H3 OUTPUT;
     INSERT INTO @Creadas VALUES (@H3);
     PRINT 'OK   Salón reservado a las 15:00 del MISMO día (no se pisan).';
@@ -218,7 +236,7 @@ END CATCH
 
 BEGIN TRY
     EXEC dbo.sp_RegistrarReserva @IdUsuario = @IdCli, @IdServicio = @Salon,
-                                 @FechaHora = DATEADD(MINUTE, 570, DATEADD(DAY, 70, CAST(@Hoy AS DATETIME)));
+                                 @FechaHora = @Salon0930;
     PRINT 'FALLA: se permitió 09:30 sobre un bloque 09:00-10:00 (error 50005 esperado).';
 END TRY
 BEGIN CATCH
@@ -228,7 +246,7 @@ END CATCH
 
 PRINT '========== 15. REPROGRAMAR AL PASADO ==========';
 BEGIN TRY
-    EXEC dbo.sp_ModificarReserva @IdReserva = @R1, @NuevaFechaHora = DATEADD(DAY, -5, @Hoy);
+    EXEC dbo.sp_ModificarReserva @IdReserva = @R1, @NuevaFechaHora = @Hace5;
     PRINT 'FALLA: se reprogramó a una fecha pasada (error 50003 esperado).';
 END TRY
 BEGIN CATCH
@@ -238,7 +256,7 @@ END CATCH
 
 PRINT '========== 16. CAMBIAR LA FECHA DE UNA RESERVA CANCELADA ==========';
 BEGIN TRY
-    EXEC dbo.sp_ModificarReserva @IdReserva = @R2, @NuevaFechaHora = DATEADD(DAY, 80, @Hoy);
+    EXEC dbo.sp_ModificarReserva @IdReserva = @R2, @NuevaFechaHora = @Dia80;
     PRINT 'FALLA: se movió una reserva cancelada (error 50008 esperado).';
 END TRY
 BEGIN CATCH
@@ -261,7 +279,7 @@ END CATCH
 PRINT '========== 18. UNA RESERVA COMPLETADA NO SE EDITA ==========';
 BEGIN TRY
     EXEC dbo.sp_ModificarReserva @IdReserva = @R1, @NuevoEstado = 'Completada';
-    EXEC dbo.sp_ModificarReserva @IdReserva = @R1, @NuevaFechaHora = DATEADD(DAY, 90, @Hoy);
+    EXEC dbo.sp_ModificarReserva @IdReserva = @R1, @NuevaFechaHora = @Dia90;
     PRINT 'FALLA: se reprogramó una reserva completada (error 50008 esperado).';
 END TRY
 BEGIN CATCH
