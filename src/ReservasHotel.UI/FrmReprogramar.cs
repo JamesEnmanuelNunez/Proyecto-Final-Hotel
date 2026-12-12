@@ -48,7 +48,7 @@ namespace ReservasHotel.UI
             dtpFecha.Value = _reserva.FechaHora.Date < DateTime.Today ? DateTime.Today : _reserva.FechaHora.Date;
 
             lblHora.Visible = !_porDia;
-            dtpHora.Visible = !_porDia;
+            marcoHora.Visible = !_porDia;
             if (!_porDia)
             {
                 dtpHora.Value = DateTime.Today.Add(_reserva.FechaHora.TimeOfDay);

@@ -6,23 +6,27 @@ using System.Windows.Forms;
 namespace ReservasHotel.UI.Controles
 {
     /// <summary>
-    /// Panel de esquinas redondeadas con relleno y borde configurables. Se usa para la
-    /// tarjeta blanca del registro y para los avisos.
+    /// Tarjeta de Claria: panel de esquinas redondeadas con relleno y borde de 1 px, sin sombra.
+    /// Su BackColor sigue al relleno, de modo que las etiquetas y casillas que contiene
+    /// heredan el mismo color sin configurarlo una por una.
     /// </summary>
     public class PanelRedondeado : Panel
     {
-        private int _radio = 12;
-        private Color _colorRelleno = Color.White;
-        private Color _colorBorde = Color.Empty;
+        private int _radio = Medidas.RadioTarjeta;
+        private Color _colorRelleno = Paleta.Superficie;
+        private Color _colorBorde = Paleta.Borde;
 
         public PanelRedondeado()
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
                 ControlStyles.ResizeRedraw | ControlStyles.UserPaint, true);
-            BackColor = Color.White;
+            BackColor = _colorRelleno;
         }
 
-        [DefaultValue(12)]
+        /// <summary>
+        /// Radio de las esquinas, en píxeles a 96 ppp.
+        /// </summary>
+        [DefaultValue(Medidas.RadioTarjeta)]
         public int Radio
         {
             get { return _radio; }
@@ -33,18 +37,20 @@ namespace ReservasHotel.UI.Controles
             }
         }
 
-        [DefaultValue(typeof(Color), "White")]
         public Color ColorRelleno
         {
             get { return _colorRelleno; }
             set
             {
                 _colorRelleno = value;
+                BackColor = value;
                 Invalidate();
             }
         }
 
-        [DefaultValue(typeof(Color), "Empty")]
+        /// <summary>
+        /// Color del borde de 1 px; Color.Empty para no dibujarlo.
+        /// </summary>
         public Color ColorBorde
         {
             get { return _colorBorde; }
@@ -55,15 +61,36 @@ namespace ReservasHotel.UI.Controles
             }
         }
 
+        private bool ShouldSerializeColorRelleno()
+        {
+            return _colorRelleno != Paleta.Superficie;
+        }
+
+        private void ResetColorRelleno()
+        {
+            ColorRelleno = Paleta.Superficie;
+        }
+
+        private bool ShouldSerializeColorBorde()
+        {
+            return _colorBorde != Paleta.Borde;
+        }
+
+        private void ResetColorBorde()
+        {
+            ColorBorde = Paleta.Borde;
+        }
+
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
 
             Graphics g = e.Graphics;
+            g.Clear(Trazados.FondoDe(this));
             g.SmoothingMode = SmoothingMode.AntiAlias;
             RectangleF area = new RectangleF(0.5f, 0.5f, Width - 1f, Height - 1f);
 
-            using (GraphicsPath forma = Trazados.Redondeado(area, _radio))
+            using (GraphicsPath forma = Trazados.Redondeado(area, Dpi.Escalar(g, _radio)))
             {
                 using (SolidBrush relleno = new SolidBrush(_colorRelleno))
                 {

@@ -11,7 +11,6 @@ namespace ReservasHotel.UI.Controles
     /// </summary>
     public sealed class CampoContrasena : CampoTexto
     {
-        private const int AltoAlternador = 26;
         private const int SeparacionAlternador = 8;
         private readonly Boton _alternador;
 
@@ -20,10 +19,9 @@ namespace ReservasHotel.UI.Controles
             Interno.UseSystemPasswordChar = true;
 
             _alternador = new Boton();
-            _alternador.Font = Tipografia.TextoPequeno;
+            _alternador.Font = Tipografia.Boton;
             _alternador.Name = "verButton";
-            _alternador.Primario = false;
-            _alternador.Radio = 5;
+            _alternador.Estilo = EstiloBoton.Secundario;
             _alternador.TabIndex = 1;
             _alternador.Text = "Ver";
             _alternador.AccessibleName = "Mostrar u ocultar la contraseña";
@@ -46,16 +44,20 @@ namespace ReservasHotel.UI.Controles
             }
         }
 
-        protected override int AnchoInterno
+        /// <summary>
+        /// El botón "Ver" queda a la derecha, fuera del campo, como en la referencia.
+        /// </summary>
+        protected override RectangleF AreaCampo
         {
             get
             {
                 if (_alternador == null || !_alternador.Visible)
                 {
-                    return base.AnchoInterno;
+                    return base.AreaCampo;
                 }
 
-                return base.AnchoInterno - _alternador.Width - SeparacionAlternador;
+                float ancho = Width - _alternador.Width - Dpi.Escalar(this, SeparacionAlternador);
+                return new RectangleF(0f, 0f, Math.Max(1f, ancho), Height);
             }
         }
 
@@ -67,12 +69,9 @@ namespace ReservasHotel.UI.Controles
             }
 
             int ancho = TextRenderer.MeasureText(_alternador.Text, _alternador.Font,
-                new Size(int.MaxValue, int.MaxValue), TextFormatFlags.NoPadding).Width + 18;
-            _alternador.Bounds = new Rectangle(
-                Width - 6 - ancho,
-                (Height - AltoAlternador) / 2,
-                ancho,
-                AltoAlternador);
+                new Size(int.MaxValue, int.MaxValue), TextFormatFlags.NoPadding).Width + Dpi.Escalar(this, 32);
+            _alternador.Bounds = new Rectangle(Width - ancho, 0, ancho, Height);
+            Invalidate();
         }
 
         private void AlAlternar(object sender, EventArgs e)

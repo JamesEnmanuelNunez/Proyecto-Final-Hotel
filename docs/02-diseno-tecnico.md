@@ -92,7 +92,7 @@ entre SSMS y C#. Es la misma columna `Contraseña` del enunciado.
   duración variable funciona igual)
 - **Reservas:** 3 noches consecutivas en la Habitación Doble (+5, +6, +7), una cancelada (+2),
   una Suite Presidencial (+15), un salón de eventos (+3) y una Suite Junior **Completada** hace 30
-  días para que el gráfico de ingresos tenga historia. Fechas relativas a `SYSDATETIME()`: el script
+  días para que la barra de ingresos tenga historia. Fechas relativas a `SYSDATETIME()`: el script
   sirve de demo se ejecute cuando se ejecute.
 
 ---
@@ -150,14 +150,14 @@ ReservasHotel.sln
 │   ├── UsuarioService.cs       login, hash, reglas de rol
 │   ├── ServicioService.cs      validaciones de entrada
 │   ├── ReservaService.cs       disponibilidad, estadías de N noches, cancelación, reprogramación
-│   ├── ReporteService.cs       indicadores + agrupaciones para el gráfico
+│   ├── ReporteService.cs       indicadores + agrupaciones para las barras
 │   ├── CorreoService.cs        SmtpClient, plantilla, try-catch
 │   └── ErrorMapper.cs          SqlException.Number -> mensaje amigable
 │
 └── ReservasHotel.UI            (Windows Forms)
     ├── FrmLogin / FrmRegistro / FrmPrincipal
     ├── FrmReservas / FrmServicios / FrmUsuarios / FrmReportes
-    └── Recursos/ (iconos, paleta)
+    └── Recursos/ (logo Claria, icono de la app)
 ```
 
 Reglas duras de la arquitectura:
@@ -200,12 +200,34 @@ Reglas duras de la arquitectura:
 | **FrmReservas** | combo de habitaciones activas (muestra precio/noche), `DateTimePicker` de entrada, `NumericUpDown` de noches (1–30), etiqueta en vivo con **fecha de salida y total** (`precio × noches`), grid con las reservas, botones Reservar / Reprogramar / Cancelar / Marcar completada |
 | **FrmServicios** | grid + formulario de alta/edición (nombre, descripción, precio, duración, activo) + botón Desactivar |
 | **FrmUsuarios** | grid + alta/edición (nombre, correo, contraseña, rol, estado) + activar/desactivar |
-| **FrmReportes** | fecha desde/hasta, combo usuario, combo estado, botón Buscar, 4 indicadores en tarjetas, `DataGridView`, `Chart` de barras (reservas por habitación) y `Chart` circular (confirmadas vs canceladas) |
+| **FrmReportes** | fecha desde/hasta, combo usuario, combo estado, botón Buscar, 4 indicadores en tarjetas (`TarjetaIndicador`), `DataGridView`, `BarrasProgreso` de ingresos por habitación, tarjetas de estado con porcentaje (confirmadas, completadas, canceladas) y botón **Exportar resumen** |
 
 Detalles del `DataGridView` (los 2 puntos de UI): `ReadOnly = true`, `FullRowSelect`,
 `MultiSelect = true` en reservas (para cancelar una estadía), `AutoSizeColumnsMode = Fill`,
 `RowHeadersVisible = false`, filas alternas, `Format = "dd/MM/yyyy"` en fechas y `"C2"` en moneda,
 `ColumnHeadersDefaultCellStyle` con el color de la paleta.
+
+### Interfaz Claria (controles propios en GDI+)
+
+La UI usa la marca **Claria** y no depende de `System.Windows.Forms.DataVisualization`: no hay
+`Chart`. Los controles viven en `src/ReservasHotel.UI/Controles/`:
+
+| Control | Función |
+|---|---|
+| `Paleta` / `Tipografia` | Tokens de color (fondo `#F5F8FC`, borde `#C7D5E8`, azul `#2F7CF6`, menta `#5CC8B8`, pasteles para indicadores) y fuentes (Segoe UI, Segoe UI Semibold; Consolas para números y fechas) |
+| `Medidas` | Radios, espacios y alturas, escalados con `Dpi` |
+| `Iconos` | Iconos vectoriales dibujados con `Trazados` (sin imágenes externas) |
+| `LogoClaria` | Logo de la marca en el encabezado, a partir de `Recursos/claria-logo.png` |
+| `MarcoEntrada` | Marco redondeado de los campos de entrada |
+| `TarjetaIndicador` | Tarjeta de KPI con icono, valor y pastel de color |
+| `BarrasProgreso` | Lista de barras horizontales con etiqueta, valor en Consolas y pista; reemplaza el gráfico de barras de `Chart` |
+
+Recursos: `Recursos/claria-logo.png`, `Recursos/claria-marca.png` y `Recursos/claria.ico` (icono de la
+aplicación), incrustados con `EmbeddedResource` en el `.csproj`.
+
+**Exportar resumen** (en `FrmReportes`) escribe un archivo **CSV** con las filas del detalle del reporte
+y las columnas visibles del grid, con el nombre `reporte-claria-AAAAMMDD.csv`. Las fechas salen como
+`dd/MM/yyyy HH:mm`, los montos con punto decimal y los campos se escapan.
 
 ---
 
@@ -241,7 +263,7 @@ ejecución real es el paso 1 y 2 de arriba, en tu máquina, antes de tocar el C#
 |---|---|
 | **Mié 9 (hoy)** | Ejecutar el script + las pruebas en SSMS. Si todo pasa, la parte de 5 puntos de BD está cerrada. |
 | **Jue 10** | Solución en 4 proyectos, `Entities`, `DAL` (Factory + Repository + Conexion), `BL` de usuarios y servicios, `FrmLogin`, `FrmPrincipal`, `FrmServicios`, `FrmUsuarios`. |
-| **Vie 11** | `FrmReservas` (reservar, reprogramar, cancelar, estadía de N noches), `FrmReportes` con indicadores y los dos gráficos, `CorreoService` con Papercut, pruebas de humo de los dos roles. |
+| **Vie 11** | `FrmReservas` (reservar, reprogramar, cancelar, estadía de N noches), `FrmReportes` con indicadores, barras y tarjetas de estado, `CorreoService` con Papercut, pruebas de humo de los dos roles. |
 | **Sáb 12** | Zip sin `bin/` ni `obj/`, guion y grabación del video (6 min), entrega. |
 
 ---
@@ -257,7 +279,7 @@ ejecución real es el paso 1 y 2 de arriba, en tu máquina, antes de tocar el C#
 | 2:30–3:20 | Reserva de 3 noches en una habitación libre → correo en pantalla (Papercut) |
 | 3:20–4:00 | **Intento de reservar una noche ya ocupada → mensaje de bloqueo** (la prueba que más vale) |
 | 4:00–4:40 | Reprogramar a fecha libre y cancelar → la fecha vuelve a quedar libre y se puede reservar |
-| 4:40–5:30 | Reportes: filtros por fecha/usuario/estado, indicadores y los dos gráficos |
+| 4:40–5:30 | Reportes: filtros por fecha/usuario/estado, indicadores, barras de ingresos y **Exportar resumen** (CSV) |
 | 5:30–6:00 | Cierre: capas, Repository + Factory + Singleton de sesión, y que todo el acceso a datos pasa por SPs |
 
 ---
@@ -270,6 +292,6 @@ ejecución real es el paso 1 y 2 de arriba, en tu máquina, antes de tocar el C#
 - [ ] Cancelar cambia estado, no borra
 - [ ] Reprogramar excluye la propia reserva
 - [ ] Correo en try-catch (que un fallo de red no tumbe la reserva)
-- [ ] Gráfico con datos (la semilla ya trae 7 reservas para que no salga vacío)
+- [ ] Barras con datos (la semilla ya trae 7 reservas para que no salga vacío)
 - [ ] Zip sin `bin/` ni `obj/`
 - [ ] Video entre 5 y 8 minutos, con la secuencia de arriba

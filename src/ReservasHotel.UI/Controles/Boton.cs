@@ -7,14 +7,25 @@ using System.Windows.Forms;
 namespace ReservasHotel.UI.Controles
 {
     /// <summary>
+    /// Variante visual del botón.
+    /// </summary>
+    public enum EstiloBoton
+    {
+        Primario,
+        Secundario,
+        Peligro
+    }
+
+    /// <summary>
     /// Botón plano de esquinas redondeadas. Implementa <see cref="IButtonControl"/>, así que
     /// puede actuar como botón Aceptar o Cancelar de un formulario.
     /// </summary>
     public class Boton : Control, IButtonControl
     {
-        private const int RadioPorDefecto = 7;
+        private const int RadioPorDefecto = Medidas.RadioBoton;
 
-        private bool _primario = true;
+        private EstiloBoton _estilo = EstiloBoton.Primario;
+        private Icono? _icono;
         private bool _dentro;
         private bool _presionado;
         private bool _predeterminado;
@@ -26,34 +37,60 @@ namespace ReservasHotel.UI.Controles
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
                 ControlStyles.ResizeRedraw | ControlStyles.UserPaint | ControlStyles.Selectable |
                 ControlStyles.SupportsTransparentBackColor, true);
-            BackColor = Color.White;
             Cursor = Cursors.Hand;
             Font = Tipografia.Boton;
-            Size = new Size(120, 38);
+            Size = new Size(120, 40);
             AccessibleRole = AccessibleRole.PushButton;
         }
 
         /// <summary>
-        /// true para el botón principal (turquesa); false para el secundario (blanco con borde).
+        /// Variante: primario (azul claro con borde), secundario (blanco con borde) o
+        /// de peligro (sin fondo, texto rojo).
         /// </summary>
-        [DefaultValue(true)]
-        public bool Primario
+        [DefaultValue(EstiloBoton.Primario)]
+        public EstiloBoton Estilo
         {
-            get { return _primario; }
+            get { return _estilo; }
             set
             {
-                if (_primario == value)
+                if (_estilo == value)
                 {
                     return;
                 }
 
-                _primario = value;
+                _estilo = value;
                 Invalidate();
             }
         }
 
         /// <summary>
-        /// Radio de las esquinas, en píxeles.
+        /// Compatibilidad: true equivale a <see cref="EstiloBoton.Primario"/>; false, a Secundario.
+        /// </summary>
+        [Browsable(false)]
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public bool Primario
+        {
+            get { return _estilo == EstiloBoton.Primario; }
+            set { Estilo = value ? EstiloBoton.Primario : EstiloBoton.Secundario; }
+        }
+
+        /// <summary>
+        /// Icono opcional a la izquierda del texto.
+        /// </summary>
+        [DefaultValue(null)]
+        public Icono? Icono
+        {
+            get { return _icono; }
+            set
+            {
+                _icono = value;
+                Invalidate();
+            }
+        }
+
+        /// <summary>
+        /// Radio de las esquinas, en píxeles a 96 ppp.
         /// </summary>
         [DefaultValue(RadioPorDefecto)]
         public int Radio
@@ -181,6 +218,12 @@ namespace ReservasHotel.UI.Controles
             Invalidate();
         }
 
+        protected override void OnTextChanged(EventArgs e)
+        {
+            base.OnTextChanged(e);
+            Invalidate();
+        }
+
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
@@ -188,67 +231,113 @@ namespace ReservasHotel.UI.Controles
             bool activo = Enabled;
             bool oprimido = activo && _presionado && _dentro;
             bool resaltado = activo && !oprimido && _dentro;
+            Color fondoPadre = Trazados.FondoDe(this);
 
             Color relleno;
             Color texto;
             Color borde;
 
-            if (!activo)
+            switch (_estilo)
             {
-                relleno = _primario ? Paleta.TurquesaSuave : Color.White;
-                texto = _primario ? Color.White : Paleta.TextoDeshabilitado;
-                borde = _primario ? Paleta.TurquesaSuave : Paleta.BordeSuave;
-            }
-            else if (_primario)
-            {
-                relleno = oprimido
-                    ? ControlPaint.Dark(Paleta.Turquesa, 0.2f)
-                    : resaltado ? ControlPaint.Light(Paleta.Turquesa, 0.15f) : Paleta.Turquesa;
-                texto = Color.White;
-                borde = relleno;
-            }
-            else
-            {
-                relleno = Color.White;
-                texto = Paleta.TextoEtiqueta;
-                borde = oprimido ? Paleta.BordeFuerte : Paleta.Borde;
+                case EstiloBoton.Primario:
+                    relleno = !activo ? Paleta.SuperficieMedia
+                        : oprimido ? Paleta.SuperficieAlta
+                        : resaltado ? Paleta.SuperficieVariante : Paleta.PrimarioContenedor;
+                    borde = activo ? Paleta.ClariaAzul : Paleta.Borde;
+                    texto = activo ? Paleta.TextoPrimarioContenedor : Paleta.Deshabilitado;
+                    break;
+                case EstiloBoton.Peligro:
+                    relleno = activo && (resaltado || oprimido) ? Paleta.ErrorContenedor : fondoPadre;
+                    borde = Color.Transparent;
+                    texto = activo ? Paleta.Error : Paleta.Deshabilitado;
+                    break;
+                default:
+                    relleno = !activo ? Paleta.Superficie
+                        : oprimido ? Paleta.SuperficieMedia
+                        : resaltado ? Paleta.SuperficieBaja : Paleta.Superficie;
+                    borde = Paleta.Borde;
+                    texto = activo ? Paleta.Texto : Paleta.Deshabilitado;
+                    break;
             }
 
             Graphics g = e.Graphics;
+            g.Clear(fondoPadre);
             g.SmoothingMode = SmoothingMode.AntiAlias;
             RectangleF area = new RectangleF(0.5f, 0.5f, Width - 1f, Height - 1f);
+            float radio = Dpi.Escalar(g, _radio);
 
-            using (GraphicsPath figura = Trazados.Redondeado(area, _radio))
+            using (GraphicsPath figura = Trazados.Redondeado(area, radio))
             {
                 using (SolidBrush pincel = new SolidBrush(relleno))
                 {
                     g.FillPath(pincel, figura);
                 }
 
-                using (Pen lapiz = new Pen(borde))
+                if (borde != Color.Transparent)
                 {
-                    g.DrawPath(lapiz, figura);
+                    using (Pen lapiz = new Pen(borde))
+                    {
+                        g.DrawPath(lapiz, figura);
+                    }
                 }
             }
 
-            // Anillo interior: marcado cuando el botón tiene el foco del teclado,
-            // muy tenue cuando solo es el botón predeterminado del formulario.
-            if (activo && (Focused || _predeterminado))
+            // Anillo de foco del teclado: solo cuando el botón lo tiene de verdad.
+            if (activo && Focused && ShowFocusCues)
             {
-                bool conFoco = Focused && ShowFocusCues;
-                Color colorAnillo = _primario ? Color.White : Paleta.AzulEnlace;
-                RectangleF interior = new RectangleF(3.5f, 3.5f, Width - 7f, Height - 7f);
-
-                using (Pen anillo = new Pen(Color.FromArgb(conFoco ? 235 : 80, colorAnillo)))
-                using (GraphicsPath figura = Trazados.Redondeado(interior, _radio - 3))
+                float margen = Dpi.Escalar(g, 2);
+                RectangleF interior = RectangleF.Inflate(area, -margen, -margen);
+                using (Pen anillo = new Pen(Color.FromArgb(170, Paleta.Primario), 1.5f * Dpi.Factor(g)))
+                using (GraphicsPath figura = Trazados.Redondeado(interior, Math.Max(1f, radio - margen)))
+                {
+                    g.DrawPath(anillo, figura);
+                }
+            }
+            else if (activo && _predeterminado && _estilo == EstiloBoton.Primario)
+            {
+                float margen = Dpi.Escalar(g, 2);
+                RectangleF interior = RectangleF.Inflate(area, -margen, -margen);
+                using (Pen anillo = new Pen(Color.FromArgb(70, Paleta.Primario)))
+                using (GraphicsPath figura = Trazados.Redondeado(interior, Math.Max(1f, radio - margen)))
                 {
                     g.DrawPath(anillo, figura);
                 }
             }
 
-            TextRenderer.DrawText(g, Text, Font, ClientRectangle, texto,
-                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter |
-                TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
+            DibujarContenido(g, texto);
+        }
+
+        private void DibujarContenido(Graphics g, Color texto)
+        {
+            const TextFormatFlags formato = TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine |
+                TextFormatFlags.NoPadding | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis;
+
+            string rotulo = Text ?? string.Empty;
+            int lado = Dpi.Escalar(g, 18);
+            int separacion = Dpi.Escalar(g, Medidas.Espacio2);
+            int margen = Dpi.Escalar(g, 12);
+
+            Size medida = TextRenderer.MeasureText(g, rotulo, Font, new Size(int.MaxValue, int.MaxValue),
+                TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding | TextFormatFlags.SingleLine);
+
+            bool conIcono = _icono.HasValue;
+            int anchoIcono = conIcono ? lado + (rotulo.Length > 0 ? separacion : 0) : 0;
+            int disponible = Math.Max(1, Width - margen * 2);
+            int anchoTexto = Math.Min(medida.Width, Math.Max(1, disponible - anchoIcono));
+            int total = anchoIcono + anchoTexto;
+            int x = Math.Max(margen, (Width - total) / 2);
+
+            if (conIcono)
+            {
+                RectangleF cajaIcono = new RectangleF(x, (Height - lado) / 2f, lado, lado);
+                Iconos.Dibujar(g, _icono.Value, cajaIcono, texto);
+                x += anchoIcono;
+            }
+
+            if (rotulo.Length > 0)
+            {
+                TextRenderer.DrawText(g, rotulo, Font, new Rectangle(x, 0, anchoTexto, Height), texto, formato);
+            }
         }
     }
 }

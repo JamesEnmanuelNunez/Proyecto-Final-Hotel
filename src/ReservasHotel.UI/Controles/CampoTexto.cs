@@ -12,9 +12,9 @@ namespace ReservasHotel.UI.Controles
     /// </summary>
     public class CampoTexto : Panel
     {
-        private const int MargenInterno = 8;
-        private const float RadioBorde = 8f;
+        private const int MargenInterno = 12;
         private readonly TextBox _interno;
+        private readonly Label _marcador;
         private bool _conError;
 
         public CampoTexto()
@@ -22,19 +22,47 @@ namespace ReservasHotel.UI.Controles
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
                 ControlStyles.ResizeRedraw | ControlStyles.UserPaint,
                 true);
-            BackColor = Color.White;
+            BackColor = Paleta.SuperficieBaja;
             Cursor = Cursors.IBeam;
             TabStop = false;
-            Size = new Size(240, 38);
+            Size = new Size(240, 40);
 
             _interno = new TextBox();
             _interno.BorderStyle = BorderStyle.None;
-            _interno.BackColor = Color.White;
+            _interno.BackColor = Paleta.SuperficieBaja;
+            _interno.ForeColor = Paleta.Texto;
             _interno.Font = Tipografia.Entrada;
             _interno.GotFocus += AlCambiarFoco;
             _interno.LostFocus += AlCambiarFoco;
             _interno.TextChanged += AlCambiarTexto;
             Controls.Add(_interno);
+
+            // Texto de ayuda: una etiqueta sobre el TextBox que desaparece al escribir.
+            _marcador = new Label();
+            _marcador.AutoSize = false;
+            _marcador.BackColor = Paleta.SuperficieBaja;
+            _marcador.ForeColor = Paleta.TextoSecundario;
+            _marcador.Font = Tipografia.Entrada;
+            _marcador.TextAlign = ContentAlignment.MiddleLeft;
+            _marcador.UseMnemonic = false;
+            _marcador.Visible = false;
+            _marcador.Click += delegate { _interno.Focus(); };
+            Controls.Add(_marcador);
+            _marcador.BringToFront();
+        }
+
+        /// <summary>
+        /// Texto de ayuda que se muestra mientras el campo está vacío.
+        /// </summary>
+        [DefaultValue("")]
+        public string Placeholder
+        {
+            get { return _marcador.Text; }
+            set
+            {
+                _marcador.Text = value ?? string.Empty;
+                ActualizarMarcador();
+            }
         }
 
         /// <summary>
@@ -54,9 +82,10 @@ namespace ReservasHotel.UI.Controles
             set
             {
                 base.Font = value;
-                if (_interno != null)
+                if (_interno != null && _marcador != null)
                 {
                     _interno.Font = value;
+                    _marcador.Font = value;
                     UbicarInterno();
                 }
             }
@@ -170,19 +199,24 @@ namespace ReservasHotel.UI.Controles
         {
             base.OnPaint(e);
 
-            Color borde = _conError ? Paleta.Obligatorio : _interno.Focused ? Paleta.Foco : Paleta.Borde;
+            bool conFoco = _interno.Focused;
+            Color borde = _conError ? Paleta.Error : conFoco ? Paleta.Primario : Paleta.Borde;
+            float grosor = _conError || conFoco ? 1.5f * Dpi.Factor(e.Graphics) : 1f;
             Graphics g = e.Graphics;
+            g.Clear(Trazados.FondoDe(this));
             g.SmoothingMode = SmoothingMode.AntiAlias;
-            RectangleF area = new RectangleF(0.5f, 0.5f, Width - 1f, Height - 1f);
 
-            using (GraphicsPath figura = Trazados.Redondeado(area, RadioBorde))
+            RectangleF campo = AreaCampo;
+            RectangleF area = new RectangleF(campo.Left + 0.5f, campo.Top + 0.5f, campo.Width - 1f, campo.Height - 1f);
+
+            using (GraphicsPath figura = Trazados.Redondeado(area, Dpi.Escalar(g, Medidas.RadioEntrada)))
             {
-                using (SolidBrush pincel = new SolidBrush(Color.White))
+                using (SolidBrush pincel = new SolidBrush(Paleta.SuperficieBaja))
                 {
                     g.FillPath(pincel, figura);
                 }
 
-                using (Pen lapiz = new Pen(borde))
+                using (Pen lapiz = new Pen(borde, grosor))
                 {
                     g.DrawPath(lapiz, figura);
                 }
@@ -190,11 +224,19 @@ namespace ReservasHotel.UI.Controles
         }
 
         /// <summary>
+        /// Rectángulo que ocupa el campo; las subclases lo reducen si dejan espacio a otros controles.
+        /// </summary>
+        protected virtual RectangleF AreaCampo
+        {
+            get { return new RectangleF(0f, 0f, Width, Height); }
+        }
+
+        /// <summary>
         /// Ancho disponible para el texto; las subclases lo reducen si agregan controles.
         /// </summary>
         protected virtual int AnchoInterno
         {
-            get { return Width - MargenInterno * 2; }
+            get { return (int)AreaCampo.Width - Dpi.Escalar(this, MargenInterno) * 2; }
         }
 
         /// <summary>
@@ -207,7 +249,7 @@ namespace ReservasHotel.UI.Controles
 
         protected void UbicarInterno()
         {
-            if (_interno == null)
+            if (_interno == null || _marcador == null)
             {
                 return;
             }
@@ -216,10 +258,16 @@ namespace ReservasHotel.UI.Controles
 
             int alto = _interno.PreferredHeight;
             _interno.Bounds = new Rectangle(
-                MargenInterno,
+                Dpi.Escalar(this, MargenInterno),
                 Math.Max(0, (Height - alto) / 2),
                 Math.Max(1, AnchoInterno),
                 alto);
+            _marcador.Bounds = _interno.Bounds;
+        }
+
+        private void ActualizarMarcador()
+        {
+            _marcador.Visible = _marcador.Text.Length > 0 && _interno.TextLength == 0;
         }
 
         private void AlCambiarFoco(object sender, EventArgs e)
@@ -229,6 +277,7 @@ namespace ReservasHotel.UI.Controles
 
         private void AlCambiarTexto(object sender, EventArgs e)
         {
+            ActualizarMarcador();
             EventHandler controlador = TextoCambiado;
             if (controlador != null)
             {

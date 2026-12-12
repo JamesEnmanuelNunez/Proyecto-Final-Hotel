@@ -73,7 +73,7 @@ namespace ReservasHotel.UI
             dtpEntrada.Value = DateTime.Today;
             dtpHora.Value = DateTime.Today.AddHours(14);
 
-            comboCliente.Visible = _admin;
+            marcoCliente.Visible = _admin;
             lblClienteFijo.Visible = !_admin;
             lblCliente.Text = _admin ? "Cliente" : "Reserva a nombre de";
             if (!_admin)
@@ -314,7 +314,7 @@ namespace ReservasHotel.UI
 
                 // Un cliente no ve los nombres de otros clientes.
                 string quien = _admin ? rango.Cliente : "Ocupada";
-                listaOcupacion.Items.Add(fechas + "  ·  " + quien);
+                listaOcupacion.Items.Add(fechas + " · " + quien);
             }
         }
 
@@ -335,9 +335,9 @@ namespace ReservasHotel.UI
 
             bool porDia = servicio.Duracion % 1440 == 0;
             lblNoches.Visible = porDia;
-            numNoches.Visible = porDia;
+            marcoNoches.Visible = porDia;
             lblHora.Visible = !porDia;
-            dtpHora.Visible = !porDia;
+            marcoHora.Visible = !porDia;
             if (!porDia)
             {
                 numNoches.Value = 1;
@@ -350,7 +350,7 @@ namespace ReservasHotel.UI
                   (servicio.Duracion / 60.0).ToString("0.##", CultureInfo.CurrentCulture) + " h";
             lblDetalle.Text = string.IsNullOrWhiteSpace(servicio.Descripcion)
                 ? unidad
-                : unidad + "  ·  " + servicio.Descripcion;
+                : unidad + " · " + servicio.Descripcion;
 
             ActualizarResumen();
             CargarOcupacion();

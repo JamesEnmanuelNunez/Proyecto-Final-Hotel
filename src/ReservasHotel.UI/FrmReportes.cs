@@ -1,10 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Diagnostics;
 using System.Drawing;
+using System.IO;
+using System.Text;
 using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
-using System.Windows.Forms.DataVisualization.Charting;
 using ReservasHotel.BL;
 using ReservasHotel.Entities;
 using ReservasHotel.UI.Controles;
@@ -12,7 +15,7 @@ using ReservasHotel.UI.Controles;
 namespace ReservasHotel.UI
 {
     /// <summary>
-    /// Reportes: filtros, indicadores, detalle y dos gráficos. Los cálculos los hace la BL;
+    /// Reportes: filtros, indicadores, detalle y dos resúmenes visuales. Los cálculos los hace la BL;
     /// aquí solo se presentan. Un cliente ve únicamente sus propias reservas.
     /// </summary>
     public partial class FrmReportes : FrmModulo
@@ -21,6 +24,7 @@ namespace ReservasHotel.UI
 
         private readonly bool _admin = SesionActual.Instancia.EsAdministrador;
         private bool _cargando = true;
+        private ReporteHotel _ultimo;
 
         public FrmReportes()
         {
@@ -28,8 +32,9 @@ namespace ReservasHotel.UI
             ConfigurarEncabezado();
             ConfigurarFiltros();
             ConfigurarGrid();
-            ConfigurarGraficos();
+            encabezado.Acciones.Controls.Add(botonExportar);
 
+            botonExportar.Click += AlExportar;
             botonGenerar.Click += delegate { Generar(); };
             botonLimpiar.Click += AlLimpiar;
         }
@@ -54,7 +59,7 @@ namespace ReservasHotel.UI
             RestablecerFechas();
 
             lblUsuario.Visible = _admin;
-            comboUsuario.Visible = _admin;
+            marcoUsuario.Visible = _admin;
         }
 
         private void RestablecerFechas()
@@ -82,59 +87,6 @@ namespace ReservasHotel.UI
                 DataGridViewContentAlignment.MiddleRight);
             EstiloGrid.Columna(gridReporte, "Estado", "Estado", 16);
             EstiloGrid.PintarEstado(gridReporte, "Estado");
-        }
-
-        private void ConfigurarGraficos()
-        {
-            // Barras horizontales: reservas por habitación.
-            ChartArea areaBarras = new ChartArea("barras");
-            areaBarras.BackColor = Color.White;
-            areaBarras.AxisX.MajorGrid.Enabled = false;
-            areaBarras.AxisX.Interval = 1;
-            areaBarras.AxisX.IsReversed = true;
-            areaBarras.AxisX.LabelStyle.Font = Tipografia.TextoPequeno;
-            areaBarras.AxisX.LabelStyle.ForeColor = Paleta.TextoEtiqueta;
-            areaBarras.AxisX.LineColor = Paleta.Borde;
-            areaBarras.AxisY.MajorGrid.LineColor = Paleta.GrisSeparador;
-            areaBarras.AxisY.LabelStyle.Font = Tipografia.Micro;
-            areaBarras.AxisY.LabelStyle.ForeColor = Paleta.TextoSecundario;
-            areaBarras.AxisY.LabelStyle.Format = "0";
-            areaBarras.AxisY.LineColor = Paleta.Borde;
-            chartServicios.ChartAreas.Add(areaBarras);
-
-            Series barras = new Series("Reservas")
-            {
-                ChartType = SeriesChartType.Bar,
-                Color = Paleta.Turquesa,
-                IsValueShownAsLabel = true,
-                Font = Tipografia.TextoPequeno,
-                LabelForeColor = Paleta.TextoTitulo
-            };
-            barras["PixelPointWidth"] = "20";
-            chartServicios.Series.Add(barras);
-
-            // Dona: reservas por estado.
-            ChartArea areaDona = new ChartArea("dona");
-            areaDona.BackColor = Color.White;
-            chartEstados.ChartAreas.Add(areaDona);
-
-            Series dona = new Series("Estados")
-            {
-                ChartType = SeriesChartType.Doughnut
-            };
-            dona["DoughnutRadius"] = "55";
-            dona["PieLabelStyle"] = "Disabled";
-            chartEstados.Series.Add(dona);
-
-            Legend leyenda = new Legend("leyenda")
-            {
-                Docking = Docking.Bottom,
-                Font = Tipografia.TextoPequeno,
-                ForeColor = Paleta.TextoEtiqueta,
-                BackColor = Color.White
-            };
-            chartEstados.Legends.Add(leyenda);
-            dona.Legend = "leyenda";
         }
 
         public override void Recargar()
@@ -244,83 +196,130 @@ namespace ReservasHotel.UI
 
         private void Mostrar(ReporteHotel reporte)
         {
+            _ultimo = reporte;
             ResumenReporte resumen = reporte.Resumen;
             CultureInfo cultura = CultureInfo.CurrentCulture;
+            int efectivas = resumen.Confirmadas + resumen.Completadas;
+            decimal promedio = efectivas > 0 ? resumen.Ingresos / efectivas : 0m;
 
-            tarjetaTotal.Valor = resumen.Total.ToString(cultura);
-            tarjetaCanceladas.Valor = resumen.Canceladas.ToString(cultura);
-            tarjetaCanceladas.Nota = resumen.PorcentajeCancelacion.ToString("0.0", cultura) + " % del total";
-            tarjetaConfirmadas.Valor = resumen.Confirmadas.ToString(cultura);
-            tarjetaConfirmadas.Nota = resumen.Completadas + " completadas";
             tarjetaIngresos.Valor = resumen.Ingresos.ToString(EstiloGrid.FormatoMoneda, cultura);
+            tarjetaIngresos.Nota = resumen.Confirmadas + (resumen.Confirmadas == 1 ? " confirmada" : " confirmadas") +
+                " · " + resumen.Completadas + (resumen.Completadas == 1 ? " completada" : " completadas");
             tarjetaNoches.Valor = resumen.NochesVendidas.ToString(cultura);
+            tarjetaNoches.Nota = efectivas + (efectivas == 1 ? " reserva efectiva" : " reservas efectivas");
+            tarjetaCancelacion.Valor = resumen.PorcentajeCancelacion.ToString("0.0", cultura) + " %";
+            tarjetaCancelacion.Nota = resumen.Canceladas + " de " + resumen.Total + (resumen.Total == 1 ? " reserva" : " reservas");
+            tarjetaPromedio.Valor = promedio.ToString(EstiloGrid.FormatoMoneda, cultura);
+            tarjetaPromedio.Nota = "por reserva efectiva";
 
             bool hayDatos = resumen.Total > 0;
             gridReporte.Visible = hayDatos;
             lblSinDatos.Visible = !hayDatos;
             gridReporte.DataSource = reporte.Detalle;
             gridReporte.ClearSelection();
+            lblContadorDetalle.Text = resumen.Total + (resumen.Total == 1 ? " reserva" : " reservas");
 
-            LlenarBarras(reporte.ReservasPorServicio, hayDatos);
-            LlenarDona(reporte.ReservasPorEstado, resumen.Total);
+            barrasIngresos.Cargar(reporte.ReservasPorServicio
+                .Where(d => d.Ingreso > 0m)
+                .OrderByDescending(d => d.Ingreso)
+                .Select(d => new KeyValuePair<string, decimal>(d.Clave, d.Ingreso)));
+
+            lblSubEstados.Text = "Desglose de " + (resumen.Total == 1 ? "la reserva registrada" : "las " + resumen.Total + " reservas registradas");
+            MostrarEstado(lblEstConfirmadasCantidad, lblEstConfirmadasPorcentaje, resumen.Confirmadas, resumen.Total);
+            MostrarEstado(lblEstCompletadasCantidad, lblEstCompletadasPorcentaje, resumen.Completadas, resumen.Total);
+            MostrarEstado(lblEstCanceladasCantidad, lblEstCanceladasPorcentaje, resumen.Canceladas, resumen.Total);
         }
 
-        private void LlenarBarras(List<DatoAgrupado> datos, bool hayDatos)
+        private static void MostrarEstado(Label cantidad, Label porcentaje, int valor, int total)
         {
-            Series serie = chartServicios.Series["Reservas"];
-            serie.Points.Clear();
-            chartServicios.Titles.Clear();
-
-            foreach (DatoAgrupado dato in datos)
-            {
-                serie.Points.AddXY(dato.Clave, dato.Cantidad);
-            }
-
-            int maximo = datos.Count == 0 ? 0 : datos.Max(d => d.Cantidad);
-            Axis ejeY = chartServicios.ChartAreas["barras"].AxisY;
-            ejeY.Minimum = 0;
-            ejeY.Interval = maximo <= 6 ? 1 : double.NaN;
-
-            if (!hayDatos)
-            {
-                AgregarAvisoSinDatos(chartServicios);
-            }
+            decimal pct = total > 0 ? valor * 100m / total : 0m;
+            cantidad.Text = valor.ToString(CultureInfo.CurrentCulture);
+            porcentaje.Text = pct.ToString("0.0", CultureInfo.CurrentCulture) + " %";
         }
 
-        private void LlenarDona(List<DatoAgrupado> datos, int total)
-        {
-            Series serie = chartEstados.Series["Estados"];
-            serie.Points.Clear();
-            chartEstados.Titles.Clear();
+        // ---- Exportación ----------------------------------------------------------------
 
-            if (total == 0)
+        private void AlExportar(object sender, EventArgs e)
+        {
+            if (_ultimo == null || _ultimo.Detalle == null || _ultimo.Detalle.Rows.Count == 0)
             {
-                AgregarAvisoSinDatos(chartEstados);
+                Mensajes.Aviso(FindForm(), "No hay datos para exportar con los filtros seleccionados.");
                 return;
             }
 
-            foreach (DatoAgrupado dato in datos.Where(d => d.Cantidad > 0))
+            using (SaveFileDialog dialogo = new SaveFileDialog())
             {
-                decimal porcentaje = dato.Cantidad * 100m / total;
-                int indice = serie.Points.AddXY(dato.Clave, dato.Cantidad);
-                DataPoint punto = serie.Points[indice];
-                punto.Color = EstiloGrid.ColorDeEstado(dato.Clave);
-                punto.BorderColor = Color.White;
-                punto.BorderWidth = 2;
-                punto.LegendText = dato.Clave + ": " + dato.Cantidad + " (" +
-                    porcentaje.ToString("0", CultureInfo.CurrentCulture) + " %)";
+                dialogo.Title = "Exportar resumen";
+                dialogo.Filter = "Archivo CSV (*.csv)|*.csv";
+                dialogo.DefaultExt = "csv";
+                dialogo.AddExtension = true;
+                dialogo.FileName = "reporte-claria-" + DateTime.Today.ToString("yyyyMMdd", CultureInfo.InvariantCulture) + ".csv";
+                if (dialogo.ShowDialog(FindForm()) != DialogResult.OK)
+                {
+                    return;
+                }
+
+                try
+                {
+                    File.WriteAllText(dialogo.FileName, ConstruirCsv(_ultimo.Detalle), new UTF8Encoding(true));
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine("No se pudo exportar el reporte: " + ex);
+                    Mensajes.Error(FindForm(), "No se pudo guardar el archivo. Verifique la ubicación e intente de nuevo.");
+                    return;
+                }
+
+                Mensajes.Info(FindForm(), "Resumen exportado correctamente.");
             }
         }
 
-        private static void AgregarAvisoSinDatos(Chart grafico)
+        private string ConstruirCsv(DataTable detalle)
         {
-            Title aviso = new Title("Sin datos para los filtros seleccionados")
+            // Mismas columnas que el grid, con sus encabezados.
+            List<DataGridViewColumn> columnas = gridReporte.Columns.Cast<DataGridViewColumn>()
+                .Where(c => detalle.Columns.Contains(c.DataPropertyName))
+                .ToList();
+
+            StringBuilder csv = new StringBuilder();
+            csv.AppendLine(string.Join(",", columnas.Select(c => Escapar(c.HeaderText))));
+
+            foreach (DataRow fila in detalle.Rows)
             {
-                Docking = Docking.Top,
-                Font = Tipografia.Texto,
-                ForeColor = Paleta.TextoSecundario
-            };
-            grafico.Titles.Add(aviso);
+                csv.AppendLine(string.Join(",", columnas.Select(c => Escapar(Formatear(fila[c.DataPropertyName])))));
+            }
+
+            return csv.ToString();
+        }
+
+        private static string Formatear(object valor)
+        {
+            if (valor == null || valor == DBNull.Value)
+            {
+                return string.Empty;
+            }
+
+            if (valor is DateTime)
+            {
+                return ((DateTime)valor).ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
+            }
+
+            if (valor is decimal)
+            {
+                return ((decimal)valor).ToString("0.00", CultureInfo.InvariantCulture);
+            }
+
+            return Convert.ToString(valor, CultureInfo.InvariantCulture);
+        }
+
+        private static string Escapar(string texto)
+        {
+            if (texto.IndexOfAny(new[] { ',', '"', '\r', '\n' }) < 0)
+            {
+                return texto;
+            }
+
+            return "\"" + texto.Replace("\"", "\"\"") + "\"";
         }
     }
 }

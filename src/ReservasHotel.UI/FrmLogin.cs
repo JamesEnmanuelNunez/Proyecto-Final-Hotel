@@ -112,7 +112,7 @@ namespace ReservasHotel.UI
                 Debug.WriteLine("Error inesperado al iniciar sesión: " + ex);
                 MessageBox.Show(this,
                     "No se pudo iniciar sesión. Verifique la configuración e intente de nuevo.",
-                    "Reservas Hotel", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    "Claria", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             finally

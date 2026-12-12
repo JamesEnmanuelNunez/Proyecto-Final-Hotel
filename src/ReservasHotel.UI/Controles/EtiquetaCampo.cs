@@ -7,7 +7,8 @@ namespace ReservasHotel.UI.Controles
 {
     /// <summary>
     /// Etiqueta de campo que pinta el texto, el asterisco de obligatorio en rojo y
-    /// una nota opcional en gris (por ejemplo, el mínimo de caracteres).
+    /// una nota opcional en gris (por ejemplo, el mínimo de caracteres). Toma el color
+    /// de fondo del contenedor.
     /// </summary>
     public sealed class EtiquetaCampo : Control
     {
@@ -21,10 +22,9 @@ namespace ReservasHotel.UI.Controles
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
                 ControlStyles.ResizeRedraw | ControlStyles.UserPaint, true);
-            BackColor = Color.White;
             Font = Tipografia.Etiqueta;
-            ForeColor = Paleta.TextoEtiqueta;
-            Size = new Size(240, 18);
+            ForeColor = Paleta.Texto;
+            Size = new Size(240, 20);
             TabStop = false;
             AccessibleRole = AccessibleRole.StaticText;
         }
@@ -78,7 +78,7 @@ namespace ReservasHotel.UI.Controles
 
             if (_nota.Length > 0)
             {
-                ancho += Medir("  ", Font) + Medir(_nota, Tipografia.EtiquetaNota);
+                ancho += Medir("  ", Font) + Medir(_nota, Tipografia.TextoPequeno);
             }
 
             return new Size(ancho, Math.Max(18, Font.Height + 3));
@@ -108,7 +108,7 @@ namespace ReservasHotel.UI.Controles
             if (_obligatorio)
             {
                 TextRenderer.DrawText(e.Graphics, " *", Font, new Point(x, y),
-                    Paleta.Obligatorio, Formato);
+                    Paleta.Error, Formato);
                 x += Medir(" *", Font);
             }
 
@@ -117,11 +117,9 @@ namespace ReservasHotel.UI.Controles
                 string separacion = "  ";
                 int anchoSeparacion = Medir(separacion, Font);
                 x += anchoSeparacion;
-                TextRenderer.DrawText(e.Graphics, separacion, Font, new Point(x - anchoSeparacion, y),
-                    ForeColor, Formato);
 
-                int yNota = y + Font.Height - Tipografia.EtiquetaNota.Height;
-                TextRenderer.DrawText(e.Graphics, _nota, Tipografia.EtiquetaNota,
+                int yNota = y + Font.Height - Tipografia.TextoPequeno.Height;
+                TextRenderer.DrawText(e.Graphics, _nota, Tipografia.TextoPequeno,
                     new Point(x, Math.Max(0, yNota)), Paleta.TextoSecundario, Formato);
             }
         }

@@ -2,7 +2,8 @@
 
 Aplicación de escritorio **C# Windows Forms + SQL Server** para la gestión de reservas de habitaciones:
 login con roles, CRUD de habitaciones y usuarios, control estricto de disponibilidad por procedimientos
-almacenados, notificaciones por correo y reportes con indicadores y gráficos.
+almacenados, notificaciones por correo y reportes con indicadores y barras de ingresos. La interfaz usa
+la marca **Claria**.
 
 **Entrega:** sábado 12 de diciembre de 2026.
 
@@ -18,7 +19,7 @@ almacenados, notificaciones por correo y reportes con indicadores y gráficos.
 | 2 | Backend de reservas: crear, reprogramar, cancelar, completar | ✅ completo |
 | 2 | Formulario de reservas (+ reprogramar) | ✅ implementado (pendiente de prueba visual en VS) |
 | 3 | Backend de correo + reportes con indicadores y agrupaciones | ✅ completo |
-| 3 | Formulario de reportes y gráficos | ✅ implementado (pendiente de prueba visual en VS) |
+| 3 | Formulario de reportes con indicadores y barras | ✅ implementado (pendiente de prueba visual en VS) |
 | 4 | Congelamiento, zip y video | ⬜ pendiente |
 
 La documentación de lógica (`docs/01-logica-del-proyecto.md`) es la fuente única de verdad: si el código
@@ -54,7 +55,7 @@ calculados y la capa de negocio usa exactamente el mismo algoritmo.
 ### Datos sembrados
 
 5 habitaciones (Suite Junior, Habitación Doble, Habitación Sencilla, Suite Presidencial, Salón de
-eventos) y 7 reservas de ejemplo en estados distintos, para que los reportes y los gráficos tengan
+eventos) y 7 reservas de ejemplo en estados distintos, para que los reportes tengan
 contenido desde la primera ejecución.
 
 ---
@@ -70,6 +71,22 @@ contenido desde la primera ejecución.
 4. **Cancelar libera el rango** sin borrar la fila; el historial y los reportes dependen de ella.
 5. **El esquema del profesor no se modifica.** Todo lo que no cabe (noches múltiples, capacidad de
    grupo) se resuelve en la capa de negocio y se documenta como limitación.
+
+---
+
+## Diseño de la interfaz
+
+La UI de Windows Forms usa la identidad visual **Claria**, definida en `src/ReservasHotel.UI/Controles/`:
+
+- **Paleta** (`Paleta.cs`): fondo `#F5F8FC`, superficies blancas, bordes `#C7D5E8`, azul Claria
+  `#2F7CF6` y menta `#5CC8B8`. Los indicadores usan pasteles (menta, cielo, ámbar y rosa), cada uno
+  con su color de texto.
+- **Tipografía** (`Tipografia.cs`): Segoe UI y Segoe UI Semibold para textos y títulos; Consolas para
+  números, fechas y montos.
+- **Logo**: `Recursos/claria-logo.png` y `claria-marca.png` van incrustados como recurso; el icono de
+  la aplicación es `Recursos/claria.ico`.
+- **Controles propios en GDI+**: botones, campos, tarjetas, tablas y barras se dibujan a mano. No se
+  usa `System.Windows.Forms.DataVisualization`, así que no hay gráficos `Chart`.
 
 ---
 
@@ -132,7 +149,7 @@ La prueba de integración solo se ejecuta si existe la variable de entorno
 
 ### Conectar los formularios
 
-La API completa para la UI (servicios, sesión, resultados, grid, gráficos y `App.config`) está en
+La API completa para la UI (servicios, sesión, resultados, grid, barras y `App.config`) está en
 `docs/07-contrato-backend.md`. El proyecto UI solo debe referenciar **Entities** y **BL**; nunca
 debe importar `System.Data.SqlClient` ni escribir SQL.
 

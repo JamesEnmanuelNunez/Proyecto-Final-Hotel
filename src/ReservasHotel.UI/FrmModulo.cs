@@ -17,7 +17,7 @@ namespace ReservasHotel.UI
             TopLevel = false;
             FormBorderStyle = FormBorderStyle.None;
             Dock = DockStyle.Fill;
-            BackColor = Paleta.FondoContenido;
+            BackColor = Paleta.Fondo;
             Font = Tipografia.Texto;
             ShowInTaskbar = false;
         }

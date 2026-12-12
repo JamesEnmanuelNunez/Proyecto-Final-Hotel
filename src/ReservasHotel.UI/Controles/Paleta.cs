@@ -3,64 +3,47 @@ using System.Drawing;
 namespace ReservasHotel.UI.Controles
 {
     /// <summary>
-    /// Paleta única de la interfaz: todos los formularios toman sus colores de aquí.
+    /// Tokens de color de Claria: la interfaz toma todos sus colores de aquí.
     /// </summary>
     public static class Paleta
     {
-        // Marca
-        public static readonly Color AzulNoche = Color.FromArgb(0x1B, 0x2A, 0x41);
-        public static readonly Color AzulTinta = Color.FromArgb(0x17, 0x32, 0x4D);
-        public static readonly Color AzulIcono = Color.FromArgb(0x3F, 0x5D, 0x82);
-        public static readonly Color Dorado = Color.FromArgb(0xD4, 0xA6, 0x3C);
+        // Superficies
+        public static readonly Color Fondo = Color.FromArgb(0xF5, 0xF8, 0xFC);
+        public static readonly Color Superficie = Color.FromArgb(0xFF, 0xFF, 0xFF);
+        public static readonly Color SuperficieBaja = Color.FromArgb(0xF8, 0xFA, 0xFD);
+        public static readonly Color SuperficieMedia = Color.FromArgb(0xEF, 0xF4, 0xFA);
+        public static readonly Color SuperficieVariante = Color.FromArgb(0xE3, 0xED, 0xF7);
+        public static readonly Color SuperficieAlta = Color.FromArgb(0xD7, 0xE3, 0xF2);
 
-        // Acción principal
-        public static readonly Color Turquesa = Color.FromArgb(0x0F, 0x7C, 0x8A);
-        public static readonly Color TurquesaSuave = Color.FromArgb(0xA3, 0xCB, 0xD2);
+        // Líneas
+        public static readonly Color Borde = Color.FromArgb(0xC7, 0xD5, 0xE8);
+        public static readonly Color Contorno = Color.FromArgb(0x6C, 0x77, 0x8E);
 
         // Texto
-        public static readonly Color TextoTitulo = Color.FromArgb(0x11, 0x18, 0x27);
-        public static readonly Color TextoEtiqueta = Color.FromArgb(0x1F, 0x29, 0x37);
-        public static readonly Color TextoSecundario = Color.FromArgb(0x4B, 0x55, 0x63);
-        public static readonly Color TextoDeshabilitado = Color.FromArgb(0x9C, 0xA3, 0xAF);
-        public static readonly Color TextoSobreOscuro = Color.FromArgb(0xC9, 0xD2, 0xDE);
-        public static readonly Color TextoSobreOscuroSuave = Color.FromArgb(0x93, 0xA1, 0xB5);
-        public static readonly Color Obligatorio = Color.FromArgb(0xDC, 0x26, 0x26);
+        public static readonly Color Texto = Color.FromArgb(0x16, 0x22, 0x35);
+        public static readonly Color TextoSecundario = Color.FromArgb(0x3B, 0x47, 0x5C);
+        public static readonly Color Deshabilitado = Color.FromArgb(0x9A, 0xA5, 0xB8);
 
-        // Controles
-        public static readonly Color Borde = Color.FromArgb(0xCB, 0xD0, 0xD8);
-        public static readonly Color BordeFuerte = Color.FromArgb(0xA3, 0xAB, 0xB8);
-        public static readonly Color BordeSuave = Color.FromArgb(0xE3, 0xE6, 0xEB);
-        public static readonly Color Foco = Color.FromArgb(0x4C, 0x8D, 0xF6);
+        // Acentos
+        public static readonly Color Primario = Color.FromArgb(0x00, 0x5A, 0xC4);
+        public static readonly Color PrimarioContenedor = Color.FromArgb(0xD8, 0xE2, 0xFF);
+        public static readonly Color TextoPrimarioContenedor = Color.FromArgb(0x00, 0x1A, 0x41);
+        public static readonly Color ClariaAzul = Color.FromArgb(0x2F, 0x7C, 0xF6);
+        public static readonly Color ClariaMenta = Color.FromArgb(0x5C, 0xC8, 0xB8);
+        public static readonly Color Secundario = Color.FromArgb(0x00, 0x6B, 0x5F);
 
-        // Fondos
-        public static readonly Color GrisFondo = Color.FromArgb(0xF3, 0xF4, 0xF6);
-        public static readonly Color GrisSeparador = Color.FromArgb(0xE5, 0xE7, 0xEB);
+        // Errores
+        public static readonly Color Error = Color.FromArgb(0xBA, 0x1A, 0x1A);
+        public static readonly Color ErrorContenedor = Color.FromArgb(0xFF, 0xDA, 0xD6);
 
-        // Enlaces y avisos
-        public static readonly Color AzulEnlace = Color.FromArgb(0x2A, 0x6F, 0xC2);
-        public static readonly Color AzulEnlaceActivo = Color.FromArgb(0x1B, 0x4F, 0x8F);
-        public static readonly Color AzulAvisoFondo = Color.FromArgb(0xDC, 0xEA, 0xFB);
-        public static readonly Color AzulAvisoBorde = Color.FromArgb(0xB7, 0xD1, 0xF2);
-        public static readonly Color AzulAvisoTexto = Color.FromArgb(0x1D, 0x4F, 0xB8);
-        public static readonly Color IconoTarjetaFondo = Color.FromArgb(0xE2, 0xEF, 0xFA);
-
-        // Contenido de la aplicación
-        public static readonly Color FondoContenido = GrisFondo;
-        public static readonly Color FilaAlterna = Color.FromArgb(0xF8, 0xFA, 0xFC);
-        public static readonly Color SeleccionFila = Color.FromArgb(0xD7, 0xEC, 0xEF);
-
-        // Estados
-        public static readonly Color Exito = Color.FromArgb(0x15, 0x80, 0x3D);
-        public static readonly Color ExitoFondo = Color.FromArgb(0xDC, 0xFC, 0xE7);
-        public static readonly Color Peligro = Color.FromArgb(0xB9, 0x1C, 0x1C);
-        public static readonly Color PeligroFondo = Color.FromArgb(0xFE, 0xE2, 0xE2);
-        public static readonly Color Neutro = Color.FromArgb(0x47, 0x55, 0x69);
-        public static readonly Color NeutroFondo = Color.FromArgb(0xE2, 0xE8, 0xF0);
-        public static readonly Color TurquesaFondo = Color.FromArgb(0xD5, 0xEE, 0xF1);
-        public static readonly Color DoradoFondo = Color.FromArgb(0xFB, 0xEF, 0xCF);
-
-        // Barra lateral
-        public static readonly Color NavActivo = Color.FromArgb(0x24, 0x39, 0x5A);
-        public static readonly Color NavHover = Color.FromArgb(0x22, 0x34, 0x4F);
+        // Pasteles de los indicadores
+        public static readonly Color PastelMenta = Color.FromArgb(0xD8, 0xF5, 0xEE);
+        public static readonly Color TextoPastelMenta = Color.FromArgb(0x00, 0x37, 0x31);
+        public static readonly Color PastelCielo = Color.FromArgb(0xDC, 0xE8, 0xFC);
+        public static readonly Color TextoPastelCielo = Color.FromArgb(0x00, 0x2E, 0x6B);
+        public static readonly Color PastelAmbar = Color.FromArgb(0xF9, 0xEC, 0xCC);
+        public static readonly Color TextoPastelAmbar = Color.FromArgb(0x5C, 0x42, 0x12);
+        public static readonly Color PastelRosa = Color.FromArgb(0xFD, 0xE2, 0xE1);
+        public static readonly Color TextoPastelRosa = Color.FromArgb(0x7D, 0x23, 0x22);
     }
 }

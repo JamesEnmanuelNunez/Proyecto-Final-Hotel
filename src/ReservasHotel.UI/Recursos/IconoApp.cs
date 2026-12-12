@@ -1,122 +1,80 @@
 using System;
 using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Drawing.Imaging;
-using System.Runtime.InteropServices;
-using System.Windows.Forms;
-using ReservasHotel.UI.Controles;
+using System.IO;
+using System.Reflection;
 
 namespace ReservasHotel.UI.Recursos
 {
     /// <summary>
-    /// Icono de la aplicación, dibujado una sola vez con la misma identidad del escudo.
+    /// Identidad gráfica de Claria: icono de la ventana y logos, leídos una sola vez de los
+    /// recursos incrustados. El logo se usa tal cual, sin redibujarlo ni recolorearlo.
     /// </summary>
     internal static class IconoApp
     {
-        private static readonly Lazy<Icon> IconoLazy = new Lazy<Icon>(CrearIcono);
+        // Nombre incrustado = RootNamespace + carpeta + archivo (el guion del archivo se conserva):
+        //   ReservasHotel.UI.Recursos.claria.ico
+        //   ReservasHotel.UI.Recursos.claria-logo.png
+        //   ReservasHotel.UI.Recursos.claria-marca.png
+        private const string RutaIcono = "ReservasHotel.UI.Recursos.claria.ico";
+        private const string RutaLogo = "ReservasHotel.UI.Recursos.claria-logo.png";
+        private const string RutaMarca = "ReservasHotel.UI.Recursos.claria-marca.png";
 
+        private static readonly Lazy<Icon> IconoLazy = new Lazy<Icon>(CargarIcono);
+        private static readonly Lazy<Image> LogoLazy = new Lazy<Image>(() => CargarImagen(RutaLogo));
+        private static readonly Lazy<Image> MarcaLazy = new Lazy<Image>(() => CargarImagen(RutaMarca));
+
+        /// <summary>
+        /// Icono de las ventanas (claria.ico).
+        /// </summary>
         public static Icon Icono
         {
             get { return IconoLazy.Value; }
         }
 
-        private static Icon CrearIcono()
+        /// <summary>
+        /// Logo completo: símbolo y palabra "Claria".
+        /// </summary>
+        public static Image Logo
         {
-            using (Bitmap mapa = new Bitmap(32, 32, PixelFormat.Format32bppArgb))
+            get { return LogoLazy.Value; }
+        }
+
+        /// <summary>
+        /// Solo el símbolo de la marca.
+        /// </summary>
+        public static Image Marca
+        {
+            get { return MarcaLazy.Value; }
+        }
+
+        private static Icon CargarIcono()
+        {
+            using (Stream flujo = Abrir(RutaIcono))
             {
-                using (Graphics g = Graphics.FromImage(mapa))
+                return flujo == null ? SystemIcons.Application : new Icon(flujo);
+            }
+        }
+
+        private static Image CargarImagen(string ruta)
+        {
+            using (Stream flujo = Abrir(ruta))
+            {
+                if (flujo == null)
                 {
-                    g.SmoothingMode = SmoothingMode.AntiAlias;
-                    g.PixelOffsetMode = PixelOffsetMode.HighQuality;
-                    g.Clear(Color.Transparent);
-
-                    using (GraphicsPath fondo = Trazados.Redondeado(
-                        new RectangleF(0.5f, 0.5f, 31f, 31f), 7f))
-                    {
-                        using (SolidBrush azul = new SolidBrush(Paleta.AzulNoche))
-                        {
-                            g.FillPath(azul, fondo);
-                        }
-
-                        using (Pen oro = new Pen(Paleta.Dorado, 1.4f))
-                        {
-                            g.DrawPath(oro, fondo);
-                        }
-                    }
-
-                    DibujarCresta(g);
+                    return new Bitmap(1, 1);
                 }
 
-                IntPtr handle = mapa.GetHicon();
-                try
+                // Image.FromStream exige mantener abierto el flujo; se copia a un Bitmap propio.
+                using (Image original = Image.FromStream(flujo))
                 {
-                    using (Icon temporal = Icon.FromHandle(handle))
-                    {
-                        return (Icon)temporal.Clone();
-                    }
-                }
-                finally
-                {
-                    DestroyIcon(handle);
+                    return new Bitmap(original);
                 }
             }
         }
 
-        private static void DibujarCresta(Graphics g)
+        private static Stream Abrir(string ruta)
         {
-            PointF[] corona =
-            {
-                new PointF(10f, 10f),
-                new PointF(9f, 5.5f),
-                new PointF(13f, 8f),
-                new PointF(16f, 3.5f),
-                new PointF(19f, 8f),
-                new PointF(23f, 5.5f),
-                new PointF(22f, 10f)
-            };
-
-            using (SolidBrush oro = new SolidBrush(Paleta.Dorado))
-            {
-                g.FillPolygon(oro, corona);
-            }
-
-            RectangleF area = new RectangleF(9f, 11f, 14f, 16f);
-            using (GraphicsPath escudo = new GraphicsPath())
-            {
-                float centro = area.Left + area.Width / 2f;
-                escudo.StartFigure();
-                escudo.AddLine(area.Left, area.Top + 2f, area.Right, area.Top + 2f);
-                escudo.AddLine(area.Right, area.Top + 2f, area.Right, area.Top + 8f);
-                escudo.AddBezier(area.Right, area.Top + 8f, area.Right, area.Bottom - 3f,
-                    centro + 3.5f, area.Bottom - 1f, centro, area.Bottom);
-                escudo.AddBezier(centro, area.Bottom, centro - 3.5f, area.Bottom - 1f,
-                    area.Left, area.Bottom - 3f, area.Left, area.Top + 8f);
-                escudo.CloseFigure();
-
-                using (SolidBrush relleno = new SolidBrush(Color.FromArgb(0x22, 0x35, 0x50)))
-                {
-                    g.FillPath(relleno, escudo);
-                }
-
-                using (Pen oro = new Pen(Paleta.Dorado, 1.3f))
-                {
-                    g.DrawPath(oro, escudo);
-                }
-            }
-
-            using (Pen oro = new Pen(Paleta.Dorado, 1f))
-            {
-                oro.StartCap = LineCap.Round;
-                oro.EndCap = LineCap.Round;
-                g.DrawLine(oro, 12f, 17f, 12f, 23f);
-                g.DrawLine(oro, 12.5f, 20.5f, 20.5f, 20.5f);
-                g.DrawLine(oro, 13.5f, 22.5f, 13.5f, 24f);
-                g.DrawLine(oro, 19.5f, 22.5f, 19.5f, 24f);
-            }
+            return Assembly.GetExecutingAssembly().GetManifestResourceStream(ruta);
         }
-
-        [DllImport("user32.dll", SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        private static extern bool DestroyIcon(IntPtr handle);
     }
 }

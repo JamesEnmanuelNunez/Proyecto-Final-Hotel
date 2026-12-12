@@ -6,34 +6,23 @@ using System.Windows.Forms;
 
 namespace ReservasHotel.UI.Controles
 {
-    public enum IconoNav
-    {
-        Inicio,
-        Reservas,
-        Habitaciones,
-        Usuarios,
-        Reportes,
-        Salir
-    }
-
     /// <summary>
-    /// Botón de la barra lateral: icono dibujado, texto y estado activo con barra dorada.
+    /// Botón de la barra lateral: icono dibujado, texto y estado activo con fondo azul suave.
     /// </summary>
     public class BotonNavegacion : Control
     {
         private bool _activo;
         private bool _dentro;
-        private IconoNav _icono = IconoNav.Inicio;
+        private Icono _icono = Icono.Inicio;
 
         public BotonNavegacion()
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
                 ControlStyles.ResizeRedraw | ControlStyles.UserPaint | ControlStyles.Selectable, true);
-            BackColor = Paleta.AzulNoche;
-            ForeColor = Paleta.TextoSobreOscuro;
-            Font = Tipografia.BotonMediano;
+            ForeColor = Paleta.TextoSecundario;
+            Font = Tipografia.Etiqueta;
             Cursor = Cursors.Hand;
-            Size = new Size(240, 46);
+            Size = new Size(200, 40);
             AccessibleRole = AccessibleRole.PushButton;
         }
 
@@ -44,8 +33,8 @@ namespace ReservasHotel.UI.Controles
             set { _activo = value; Invalidate(); }
         }
 
-        [DefaultValue(IconoNav.Inicio)]
-        public IconoNav Icono
+        [DefaultValue(Icono.Inicio)]
+        public Icono Icono
         {
             get { return _icono; }
             set { _icono = value; Invalidate(); }
@@ -97,85 +86,48 @@ namespace ReservasHotel.UI.Controles
             base.OnPaint(e);
 
             Graphics g = e.Graphics;
+            g.Clear(Trazados.FondoDe(this));
             g.SmoothingMode = SmoothingMode.AntiAlias;
 
-            Color fondo = _activo ? Paleta.NavActivo : (_dentro ? Paleta.NavHover : Paleta.AzulNoche);
-            using (SolidBrush pincel = new SolidBrush(fondo))
-            {
-                g.FillRectangle(pincel, ClientRectangle);
-            }
+            Color fondo = _activo ? Paleta.SuperficieVariante : (_dentro ? Paleta.SuperficieBaja : Color.Transparent);
+            Color tinta = _activo || _dentro ? Paleta.Texto : ForeColor;
+            RectangleF area = new RectangleF(0.5f, 0.5f, Width - 1f, Height - 1f);
 
-            if (_activo)
+            if (fondo != Color.Transparent)
             {
-                using (SolidBrush oro = new SolidBrush(Paleta.Dorado))
+                using (GraphicsPath forma = Trazados.Redondeado(area, Dpi.Escalar(g, 10)))
                 {
-                    g.FillRectangle(oro, 0, 0, 4, Height);
+                    using (SolidBrush pincel = new SolidBrush(fondo))
+                    {
+                        g.FillPath(pincel, forma);
+                    }
+
+                    if (_activo)
+                    {
+                        using (Pen borde = new Pen(Paleta.Borde))
+                        {
+                            g.DrawPath(borde, forma);
+                        }
+                    }
                 }
             }
 
-            Color tinta = _activo ? Color.White : ForeColor;
-            using (Pen trazo = new Pen(_activo ? Paleta.Dorado : tinta, 1.8f))
-            {
-                trazo.LineJoin = LineJoin.Round;
-                trazo.StartCap = LineCap.Round;
-                trazo.EndCap = LineCap.Round;
-                DibujarIcono(g, trazo, new RectangleF(22f, (Height - 20f) / 2f, 20f, 20f));
-            }
+            int margen = Dpi.Escalar(g, Medidas.Espacio3);
+            int lado = Dpi.Escalar(g, 20);
+            int separacion = Dpi.Escalar(g, Medidas.Espacio2);
 
-            TextRenderer.DrawText(g, Text, Font, new Rectangle(54, 0, Width - 60, Height), tinta,
+            Iconos.Dibujar(g, _icono, new RectangleF(margen, (Height - lado) / 2f, lado, lado), tinta, _activo);
+
+            int xTexto = margen + lado + separacion;
+            TextRenderer.DrawText(g, Text, Font, new Rectangle(xTexto, 0, Math.Max(1, Width - xTexto - margen), Height), tinta,
                 TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding |
-                TextFormatFlags.EndEllipsis);
+                TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine);
 
             if (Focused && ShowFocusCues)
             {
-                ControlPaint.DrawFocusRectangle(g, new Rectangle(6, 4, Width - 12, Height - 8), tinta, fondo);
-            }
-        }
-
-        private void DibujarIcono(Graphics g, Pen p, RectangleF r)
-        {
-            float x = r.Left, y = r.Top, w = r.Width, h = r.Height;
-            switch (_icono)
-            {
-                case IconoNav.Inicio:
-                    g.DrawPolygon(p, new[]
-                    {
-                        new PointF(x + 2, y + h * 0.5f), new PointF(x + w / 2, y + 2),
-                        new PointF(x + w - 2, y + h * 0.5f), new PointF(x + w - 4, y + h * 0.5f),
-                        new PointF(x + w - 4, y + h - 2), new PointF(x + 4, y + h - 2),
-                        new PointF(x + 4, y + h * 0.5f)
-                    });
-                    break;
-                case IconoNav.Reservas:
-                    g.DrawRectangle(p, x + 2, y + 4, w - 4, h - 6);
-                    g.DrawLine(p, x + 2, y + 9, x + w - 2, y + 9);
-                    g.DrawLine(p, x + 6, y + 1, x + 6, y + 6);
-                    g.DrawLine(p, x + w - 6, y + 1, x + w - 6, y + 6);
-                    break;
-                case IconoNav.Habitaciones:
-                    g.DrawLine(p, x + 1, y + h - 4, x + 1, y + 4);
-                    g.DrawLine(p, x + 1, y + h - 7, x + w - 1, y + h - 7);
-                    g.DrawLine(p, x + w - 1, y + h - 7, x + w - 1, y + h - 4);
-                    g.DrawRectangle(p, x + 4, y + 7, 6, 4);
-                    g.DrawRectangle(p, x + 11, y + 7, 7, 4);
-                    break;
-                case IconoNav.Usuarios:
-                    g.DrawEllipse(p, x + 6, y + 2, 8, 8);
-                    g.DrawArc(p, x + 2, y + 11, 16, 14, 180f, 180f);
-                    break;
-                case IconoNav.Reportes:
-                    g.DrawLine(p, x + 2, y + 2, x + 2, y + h - 2);
-                    g.DrawLine(p, x + 2, y + h - 2, x + w - 1, y + h - 2);
-                    g.DrawRectangle(p, x + 5, y + 10, 3, h - 12);
-                    g.DrawRectangle(p, x + 10, y + 5, 3, h - 7);
-                    g.DrawRectangle(p, x + 15, y + 8, 3, h - 10);
-                    break;
-                default:
-                    g.DrawRectangle(p, x + 2, y + 2, 9, h - 4);
-                    g.DrawLine(p, x + 8, y + h / 2, x + w - 1, y + h / 2);
-                    g.DrawLine(p, x + w - 5, y + h / 2 - 4, x + w - 1, y + h / 2);
-                    g.DrawLine(p, x + w - 5, y + h / 2 + 4, x + w - 1, y + h / 2);
-                    break;
+                int dentro = Dpi.Escalar(g, 3);
+                ControlPaint.DrawFocusRectangle(g,
+                    new Rectangle(dentro, dentro, Width - dentro * 2, Height - dentro * 2), tinta, Color.Transparent);
             }
         }
     }

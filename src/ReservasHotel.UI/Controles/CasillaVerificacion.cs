@@ -7,12 +7,13 @@ using System.Windows.Forms;
 namespace ReservasHotel.UI.Controles
 {
     /// <summary>
-    /// Casilla de verificación dibujada por la aplicación, coherente con el resto de la paleta.
+    /// Casilla de verificación dibujada por la aplicación, con el estilo de Claria.
     /// </summary>
     public sealed class CasillaVerificacion : Control
     {
         private const int LadoCasilla = 16;
         private const int EspacioTexto = 8;
+        private const float RadioCasilla = 4f;
         private bool _marcada;
 
         public CasillaVerificacion()
@@ -20,10 +21,9 @@ namespace ReservasHotel.UI.Controles
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
                 ControlStyles.ResizeRedraw | ControlStyles.UserPaint | ControlStyles.Selectable,
                 true);
-            BackColor = Color.White;
-            Font = Tipografia.Texto;
-            ForeColor = Paleta.TextoEtiqueta;
-            Size = new Size(160, 22);
+            Font = Tipografia.TextoPequeno;
+            ForeColor = Paleta.TextoSecundario;
+            Size = new Size(160, 24);
             Cursor = Cursors.Hand;
             TabStop = true;
             AccessibleRole = AccessibleRole.CheckButton;
@@ -114,17 +114,19 @@ namespace ReservasHotel.UI.Controles
             Graphics g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
 
-            int y = (Height - LadoCasilla) / 2;
-            RectangleF caja = new RectangleF(0.5f, y + 0.5f, LadoCasilla - 1f, LadoCasilla - 1f);
+            float lado = Dpi.Escalar(g, LadoCasilla);
+            float escala = Dpi.Factor(g);
+            float y = (Height - lado) / 2f;
+            RectangleF caja = new RectangleF(0.5f, y + 0.5f, lado - 1f, lado - 1f);
 
-            using (GraphicsPath forma = Trazados.Redondeado(caja, 3.5f))
+            using (GraphicsPath forma = Trazados.Redondeado(caja, RadioCasilla * escala))
             {
-                using (SolidBrush relleno = new SolidBrush(_marcada ? Paleta.Turquesa : Color.White))
+                using (SolidBrush relleno = new SolidBrush(_marcada ? Paleta.Primario : Paleta.Superficie))
                 {
                     g.FillPath(relleno, forma);
                 }
 
-                using (Pen borde = new Pen(_marcada ? Paleta.Turquesa : Paleta.BordeFuerte))
+                using (Pen borde = new Pen(_marcada ? Paleta.Primario : Paleta.Borde))
                 {
                     g.DrawPath(borde, forma);
                 }
@@ -132,29 +134,32 @@ namespace ReservasHotel.UI.Controles
 
             if (_marcada)
             {
-                using (Pen tilde = new Pen(Color.White, 2f))
+                float k = lado / LadoCasilla;
+                using (Pen tilde = new Pen(Color.White, 2f * escala))
                 {
                     tilde.StartCap = LineCap.Round;
                     tilde.EndCap = LineCap.Round;
+                    tilde.LineJoin = LineJoin.Round;
                     g.DrawLines(tilde, new[]
                     {
-                        new PointF(4f, y + 8.5f),
-                        new PointF(7f, y + 11.5f),
-                        new PointF(12.5f, y + 5f)
+                        new PointF(4f * k, y + 8.5f * k),
+                        new PointF(7f * k, y + 11.5f * k),
+                        new PointF(12f * k, y + 5f * k)
                     });
                 }
             }
 
-            int xTexto = LadoCasilla + EspacioTexto;
+            int xTexto = (int)lado + Dpi.Escalar(g, EspacioTexto);
             Rectangle areaTexto = new Rectangle(xTexto, 0, Math.Max(0, Width - xTexto), Height);
-            TextRenderer.DrawText(g, Text ?? string.Empty, Font, areaTexto, ForeColor,
+            TextRenderer.DrawText(g, Text ?? string.Empty, Font, areaTexto,
+                Enabled ? ForeColor : Paleta.Deshabilitado,
                 TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter |
-                TextFormatFlags.EndEllipsis);
+                TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
 
             if (Focused && ShowFocusCues)
             {
                 ControlPaint.DrawFocusRectangle(g,
-                    new Rectangle(0, y - 1, LadoCasilla + 2, LadoCasilla + 2), ForeColor, BackColor);
+                    new Rectangle(0, (int)y - 1, (int)lado + 2, (int)lado + 2), ForeColor, BackColor);
             }
         }
     }

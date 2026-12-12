@@ -50,7 +50,7 @@ namespace ReservasHotel.UI
                 Debug.WriteLine("Error no controlado en la aplicación: " + ex);
                 MessageBox.Show(
                     "No se pudo iniciar la aplicación. Verifique la configuración e intente de nuevo.",
-                    "Reservas Hotel", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    "Claria", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -69,7 +69,7 @@ namespace ReservasHotel.UI
             Debug.WriteLine("Error de interfaz no controlado: " + e.Exception);
             MessageBox.Show(
                 "Ocurrió un problema inesperado. Intente de nuevo.",
-                "Reservas Hotel", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                "Claria", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
         private static void AlErrorNoControlado(object sender, UnhandledExceptionEventArgs e)
@@ -77,7 +77,7 @@ namespace ReservasHotel.UI
             Debug.WriteLine("Error no controlado: " + e.ExceptionObject);
             MessageBox.Show(
                 "Ocurrió un problema inesperado y la aplicación debe cerrarse.",
-                "Reservas Hotel", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                "Claria", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 }

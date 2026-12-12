@@ -8,14 +8,21 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <RootNamespace>ReservasHotel.UI</RootNamespace>
     <AssemblyName>ReservasHotel.UI</AssemblyName>
+    <ApplicationIcon>Recursos\claria.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
-    <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Configuration" />
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Logo e icono de Claria, incrustados para que IconoApp los lea sin archivos sueltos. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Recursos\claria-logo.png" />
+    <EmbeddedResource Include="Recursos\claria-marca.png" />
+    <EmbeddedResource Include="Recursos\claria.ico" />
   </ItemGroup>
 
   <!-- La interfaz solo conoce Entities y BL: nunca la capa de datos. -->

@@ -1,12 +1,11 @@
 using System.ComponentModel;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
 namespace ReservasHotel.UI.Controles
 {
     /// <summary>
-    /// Píldora pequeña con el rol: dorada para Administrador, turquesa para Cliente.
+    /// Rol del usuario como texto pequeño, por ejemplo "Administrador" bajo el nombre.
     /// </summary>
     public class InsigniaRol : Control
     {
@@ -15,10 +14,8 @@ namespace ReservasHotel.UI.Controles
         public InsigniaRol()
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
-                ControlStyles.ResizeRedraw | ControlStyles.UserPaint |
-                ControlStyles.SupportsTransparentBackColor, true);
-            BackColor = Paleta.AzulNoche;
-            Size = new Size(110, 22);
+                ControlStyles.ResizeRedraw | ControlStyles.UserPaint, true);
+            Size = new Size(160, 20);
             TabStop = false;
             AccessibleRole = AccessibleRole.StaticText;
         }
@@ -38,22 +35,10 @@ namespace ReservasHotel.UI.Controles
         {
             base.OnPaint(e);
 
-            Graphics g = e.Graphics;
-            g.SmoothingMode = SmoothingMode.AntiAlias;
-
-            Color fondo, tinta;
-            EstiloGrid.ColoresEstado(_rol, out fondo, out tinta);
-
-            using (GraphicsPath forma = Trazados.Redondeado(
-                new RectangleF(0.5f, 0.5f, Width - 1f, Height - 1f), Height / 2f))
-            using (SolidBrush relleno = new SolidBrush(fondo))
-            {
-                g.FillPath(relleno, forma);
-            }
-
-            TextRenderer.DrawText(g, _rol, Tipografia.Micro, ClientRectangle, tinta,
-                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter |
-                TextFormatFlags.NoPadding);
+            TextRenderer.DrawText(e.Graphics, _rol, Tipografia.EtiquetaPequena, ClientRectangle,
+                Paleta.TextoSecundario,
+                TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding |
+                TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine);
         }
     }
 }

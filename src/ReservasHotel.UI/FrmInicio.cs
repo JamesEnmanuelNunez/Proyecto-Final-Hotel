@@ -20,6 +20,7 @@ namespace ReservasHotel.UI
             encabezado.Acciones.Controls.Add(botonNueva);
             ConfigurarGrid();
             botonNueva.Click += delegate { PedirNavegacion("Reservas"); };
+            botonVerTodas.Click += delegate { PedirNavegacion("Reservas"); };
         }
 
         private void ConfigurarGrid()
@@ -72,7 +73,7 @@ namespace ReservasHotel.UI
             tarjetaConfirmadas.Valor = resumen.Confirmadas.ToString(CultureInfo.CurrentCulture);
             tarjetaConfirmadas.Nota = "de " + resumen.Total + " reservas en total";
             tarjetaCancelacion.Valor = resumen.PorcentajeCancelacion.ToString("0.0", CultureInfo.CurrentCulture) + " %";
-            tarjetaCancelacion.Nota = resumen.Canceladas + " canceladas";
+            tarjetaCancelacion.Nota = resumen.Canceladas + (resumen.Canceladas == 1 ? " cancelada" : " canceladas");
             tarjetaIngresos.Valor = resumen.Ingresos.ToString(EstiloGrid.FormatoMoneda, CultureInfo.CurrentCulture);
             tarjetaIngresos.Nota = resumen.NochesVendidas + " noches vendidas";
         }

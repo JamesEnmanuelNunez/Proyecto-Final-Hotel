@@ -104,7 +104,7 @@ namespace ReservasHotel.UI
                 Debug.WriteLine("Error inesperado al registrar el cliente: " + ex);
                 MessageBox.Show(this,
                     "No se pudo crear la cuenta. Verifique la configuración e intente de nuevo.",
-                    "Reservas Hotel", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    "Claria", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             finally

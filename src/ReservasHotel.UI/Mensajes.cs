@@ -9,7 +9,7 @@ namespace ReservasHotel.UI
     /// </summary>
     internal static class Mensajes
     {
-        private const string Titulo = "Reservas Hotel";
+        private const string Titulo = "Claria";
 
         public static void Mostrar(IWin32Window dueno, ResultadoOperacion resultado)
         {

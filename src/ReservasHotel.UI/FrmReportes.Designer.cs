@@ -18,455 +18,745 @@ namespace ReservasHotel.UI
 
         private void InitializeComponent()
         {
-            this.encabezado = new ReservasHotel.UI.Controles.EncabezadoModulo();
             this.panelCuerpo = new System.Windows.Forms.Panel();
-            this.tablaDetalle = new System.Windows.Forms.TableLayoutPanel();
             this.panelGrid = new ReservasHotel.UI.Controles.PanelRedondeado();
+            this.marcoGrid = new ReservasHotel.UI.Controles.PanelRedondeado();
             this.gridReporte = new System.Windows.Forms.DataGridView();
             this.lblSinDatos = new System.Windows.Forms.Label();
+            this.panelTituloDetalle = new System.Windows.Forms.Panel();
+            this.lblContadorDetalle = new System.Windows.Forms.Label();
             this.lblTituloDetalle = new System.Windows.Forms.Label();
+            this.espaciador3 = new System.Windows.Forms.Panel();
             this.tablaGraficos = new System.Windows.Forms.TableLayoutPanel();
             this.panelBarras = new ReservasHotel.UI.Controles.PanelRedondeado();
-            this.chartServicios = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.hostBarras = new System.Windows.Forms.Panel();
+            this.barrasIngresos = new ReservasHotel.UI.Controles.BarrasProgreso();
+            this.lblSubBarras = new System.Windows.Forms.Label();
             this.lblTituloBarras = new System.Windows.Forms.Label();
-            this.panelDona = new ReservasHotel.UI.Controles.PanelRedondeado();
-            this.chartEstados = new System.Windows.Forms.DataVisualization.Charting.Chart();
-            this.lblTituloDona = new System.Windows.Forms.Label();
+            this.panelEstados = new ReservasHotel.UI.Controles.PanelRedondeado();
+            this.tablaEstados = new System.Windows.Forms.TableLayoutPanel();
+            this.cajaConfirmadas = new ReservasHotel.UI.Controles.PanelRedondeado();
+            this.lblEstConfirmadasPorcentaje = new System.Windows.Forms.Label();
+            this.lblEstConfirmadasCantidad = new System.Windows.Forms.Label();
+            this.lblEstConfirmadasNombre = new System.Windows.Forms.Label();
+            this.cajaCompletadas = new ReservasHotel.UI.Controles.PanelRedondeado();
+            this.lblEstCompletadasPorcentaje = new System.Windows.Forms.Label();
+            this.lblEstCompletadasCantidad = new System.Windows.Forms.Label();
+            this.lblEstCompletadasNombre = new System.Windows.Forms.Label();
+            this.cajaCanceladas = new ReservasHotel.UI.Controles.PanelRedondeado();
+            this.lblEstCanceladasPorcentaje = new System.Windows.Forms.Label();
+            this.lblEstCanceladasCantidad = new System.Windows.Forms.Label();
+            this.lblEstCanceladasNombre = new System.Windows.Forms.Label();
+            this.lblSubEstados = new System.Windows.Forms.Label();
+            this.lblTituloEstados = new System.Windows.Forms.Label();
             this.espaciador2 = new System.Windows.Forms.Panel();
             this.tablaTarjetas = new System.Windows.Forms.TableLayoutPanel();
-            this.tarjetaTotal = new ReservasHotel.UI.Controles.TarjetaIndicador();
-            this.tarjetaCanceladas = new ReservasHotel.UI.Controles.TarjetaIndicador();
-            this.tarjetaConfirmadas = new ReservasHotel.UI.Controles.TarjetaIndicador();
             this.tarjetaIngresos = new ReservasHotel.UI.Controles.TarjetaIndicador();
             this.tarjetaNoches = new ReservasHotel.UI.Controles.TarjetaIndicador();
+            this.tarjetaCancelacion = new ReservasHotel.UI.Controles.TarjetaIndicador();
+            this.tarjetaPromedio = new ReservasHotel.UI.Controles.TarjetaIndicador();
             this.espaciador1 = new System.Windows.Forms.Panel();
             this.panelFiltros = new ReservasHotel.UI.Controles.PanelRedondeado();
             this.botonLimpiar = new ReservasHotel.UI.Controles.Boton();
             this.botonGenerar = new ReservasHotel.UI.Controles.Boton();
+            this.marcoEstado = new ReservasHotel.UI.Controles.MarcoEntrada();
             this.comboEstado = new System.Windows.Forms.ComboBox();
             this.lblEstado = new ReservasHotel.UI.Controles.EtiquetaCampo();
+            this.marcoUsuario = new ReservasHotel.UI.Controles.MarcoEntrada();
             this.comboUsuario = new System.Windows.Forms.ComboBox();
             this.lblUsuario = new ReservasHotel.UI.Controles.EtiquetaCampo();
+            this.marcoHasta = new ReservasHotel.UI.Controles.MarcoEntrada();
             this.dtpHasta = new System.Windows.Forms.DateTimePicker();
             this.lblHasta = new ReservasHotel.UI.Controles.EtiquetaCampo();
+            this.marcoDesde = new ReservasHotel.UI.Controles.MarcoEntrada();
             this.dtpDesde = new System.Windows.Forms.DateTimePicker();
             this.lblDesde = new ReservasHotel.UI.Controles.EtiquetaCampo();
+            this.encabezado = new ReservasHotel.UI.Controles.EncabezadoModulo();
+            this.botonExportar = new ReservasHotel.UI.Controles.Boton();
             this.panelCuerpo.SuspendLayout();
-            this.tablaDetalle.SuspendLayout();
             this.panelGrid.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.gridReporte)).BeginInit();
+            this.marcoGrid.SuspendLayout();
+            this.panelTituloDetalle.SuspendLayout();
             this.tablaGraficos.SuspendLayout();
             this.panelBarras.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.chartServicios)).BeginInit();
-            this.panelDona.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.chartEstados)).BeginInit();
+            this.hostBarras.SuspendLayout();
+            this.panelEstados.SuspendLayout();
+            this.tablaEstados.SuspendLayout();
+            this.cajaConfirmadas.SuspendLayout();
+            this.cajaCompletadas.SuspendLayout();
+            this.cajaCanceladas.SuspendLayout();
             this.tablaTarjetas.SuspendLayout();
             this.panelFiltros.SuspendLayout();
+            this.marcoEstado.SuspendLayout();
+            this.marcoUsuario.SuspendLayout();
+            this.marcoHasta.SuspendLayout();
+            this.marcoDesde.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.gridReporte)).BeginInit();
             this.SuspendLayout();
-            //
-            // encabezado
-            //
-            this.encabezado.Name = "encabezado";
-            this.encabezado.Subtitulo = "Indicadores, detalle y gráficos de las reservas";
-            this.encabezado.TabIndex = 0;
-            this.encabezado.Titulo = "Reportes";
             //
             // panelCuerpo
             //
-            this.panelCuerpo.Controls.Add(this.tablaDetalle);
+            this.panelCuerpo.AutoScroll = true;
+            this.panelCuerpo.AutoScrollMinSize = new System.Drawing.Size(0, 1040);
+            this.panelCuerpo.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelCuerpo.Name = "panelCuerpo";
+            this.panelCuerpo.Padding = new System.Windows.Forms.Padding(24);
+            this.panelCuerpo.TabIndex = 1;
+            this.panelCuerpo.Controls.Add(this.panelGrid);
+            this.panelCuerpo.Controls.Add(this.espaciador3);
+            this.panelCuerpo.Controls.Add(this.tablaGraficos);
             this.panelCuerpo.Controls.Add(this.espaciador2);
             this.panelCuerpo.Controls.Add(this.tablaTarjetas);
             this.panelCuerpo.Controls.Add(this.espaciador1);
             this.panelCuerpo.Controls.Add(this.panelFiltros);
-            this.panelCuerpo.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelCuerpo.Name = "panelCuerpo";
-            this.panelCuerpo.Padding = new System.Windows.Forms.Padding(24, 20, 24, 24);
-            this.panelCuerpo.TabIndex = 1;
-            //
-            // tablaDetalle
-            //
-            this.tablaDetalle.ColumnCount = 2;
-            this.tablaDetalle.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 60F));
-            this.tablaDetalle.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
-            this.tablaDetalle.Controls.Add(this.panelGrid, 0, 0);
-            this.tablaDetalle.Controls.Add(this.tablaGraficos, 1, 0);
-            this.tablaDetalle.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tablaDetalle.Name = "tablaDetalle";
-            this.tablaDetalle.RowCount = 1;
-            this.tablaDetalle.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tablaDetalle.TabIndex = 4;
             //
             // panelGrid
             //
-            this.panelGrid.ColorBorde = ReservasHotel.UI.Controles.Paleta.BordeSuave;
-            this.panelGrid.Controls.Add(this.gridReporte);
-            this.panelGrid.Controls.Add(this.lblSinDatos);
-            this.panelGrid.Controls.Add(this.lblTituloDetalle);
-            this.panelGrid.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelGrid.Margin = new System.Windows.Forms.Padding(0, 0, 16, 0);
+            this.panelGrid.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelGrid.Name = "panelGrid";
-            this.panelGrid.Padding = new System.Windows.Forms.Padding(14, 12, 14, 14);
-            this.panelGrid.Radio = 10;
-            this.panelGrid.TabIndex = 0;
+            this.panelGrid.Padding = new System.Windows.Forms.Padding(24);
+            this.panelGrid.Size = new System.Drawing.Size(999, 380);
+            this.panelGrid.TabIndex = 6;
+            this.panelGrid.Controls.Add(this.marcoGrid);
+            this.panelGrid.Controls.Add(this.panelTituloDetalle);
+            //
+            // marcoGrid
+            //
+            this.marcoGrid.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.marcoGrid.Name = "marcoGrid";
+            this.marcoGrid.Padding = new System.Windows.Forms.Padding(1);
+            this.marcoGrid.Radio = 12;
+            this.marcoGrid.TabIndex = 1;
+            this.marcoGrid.Controls.Add(this.gridReporte);
+            this.marcoGrid.Controls.Add(this.lblSinDatos);
             //
             // gridReporte
             //
             this.gridReporte.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gridReporte.Name = "gridReporte";
-            this.gridReporte.TabIndex = 2;
+            this.gridReporte.TabIndex = 0;
             //
             // lblSinDatos
             //
-            this.lblSinDatos.BackColor = System.Drawing.Color.White;
-            this.lblSinDatos.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblSinDatos.Font = ReservasHotel.UI.Controles.Tipografia.Subtitulo;
+            this.lblSinDatos.Font = ReservasHotel.UI.Controles.Tipografia.Texto;
             this.lblSinDatos.ForeColor = ReservasHotel.UI.Controles.Paleta.TextoSecundario;
             this.lblSinDatos.Name = "lblSinDatos";
             this.lblSinDatos.TabIndex = 1;
-            this.lblSinDatos.Text = "Sin datos para los filtros seleccionados";
+            this.lblSinDatos.Text = "Sin datos para los filtros seleccionados.";
             this.lblSinDatos.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.lblSinDatos.Visible = false;
+            this.lblSinDatos.Dock = System.Windows.Forms.DockStyle.Fill;
+            //
+            // panelTituloDetalle
+            //
+            this.panelTituloDetalle.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelTituloDetalle.Name = "panelTituloDetalle";
+            this.panelTituloDetalle.Size = new System.Drawing.Size(100, 48);
+            this.panelTituloDetalle.TabIndex = 0;
+            this.panelTituloDetalle.Controls.Add(this.lblContadorDetalle);
+            this.panelTituloDetalle.Controls.Add(this.lblTituloDetalle);
+            //
+            // lblContadorDetalle
+            //
+            this.lblContadorDetalle.Font = ReservasHotel.UI.Controles.Tipografia.TextoPequeno;
+            this.lblContadorDetalle.ForeColor = ReservasHotel.UI.Controles.Paleta.TextoSecundario;
+            this.lblContadorDetalle.Location = new System.Drawing.Point(600, 0);
+            this.lblContadorDetalle.Name = "lblContadorDetalle";
+            this.lblContadorDetalle.Size = new System.Drawing.Size(200, 30);
+            this.lblContadorDetalle.TabIndex = 1;
+            this.lblContadorDetalle.Text = "0 reservas";
+            this.lblContadorDetalle.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lblContadorDetalle.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             //
             // lblTituloDetalle
             //
-            this.lblTituloDetalle.BackColor = System.Drawing.Color.White;
-            this.lblTituloDetalle.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblTituloDetalle.Font = ReservasHotel.UI.Controles.Tipografia.BotonMediano;
-            this.lblTituloDetalle.ForeColor = ReservasHotel.UI.Controles.Paleta.TextoTitulo;
-            this.lblTituloDetalle.Height = 32;
+            this.lblTituloDetalle.Font = ReservasHotel.UI.Controles.Tipografia.Subtitulo;
+            this.lblTituloDetalle.ForeColor = ReservasHotel.UI.Controles.Paleta.Texto;
+            this.lblTituloDetalle.Location = new System.Drawing.Point(0, 0);
             this.lblTituloDetalle.Name = "lblTituloDetalle";
+            this.lblTituloDetalle.Size = new System.Drawing.Size(400, 30);
             this.lblTituloDetalle.TabIndex = 0;
             this.lblTituloDetalle.Text = "Detalle de reservas";
             this.lblTituloDetalle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             //
+            // espaciador3
+            //
+            this.espaciador3.Dock = System.Windows.Forms.DockStyle.Top;
+            this.espaciador3.Name = "espaciador3";
+            this.espaciador3.Size = new System.Drawing.Size(100, 24);
+            this.espaciador3.TabIndex = 5;
+            //
             // tablaGraficos
             //
-            this.tablaGraficos.ColumnCount = 1;
-            this.tablaGraficos.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tablaGraficos.Controls.Add(this.panelBarras, 0, 0);
-            this.tablaGraficos.Controls.Add(this.panelDona, 0, 1);
-            this.tablaGraficos.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tablaGraficos.Margin = new System.Windows.Forms.Padding(0);
+            this.tablaGraficos.ColumnCount = 2;
+            this.tablaGraficos.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 58.33F));
+            this.tablaGraficos.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 41.67F));
+            this.tablaGraficos.Dock = System.Windows.Forms.DockStyle.Top;
             this.tablaGraficos.Name = "tablaGraficos";
-            this.tablaGraficos.RowCount = 2;
-            this.tablaGraficos.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tablaGraficos.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tablaGraficos.TabIndex = 1;
+            this.tablaGraficos.RowCount = 1;
+            this.tablaGraficos.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tablaGraficos.Size = new System.Drawing.Size(999, 320);
+            this.tablaGraficos.TabIndex = 4;
+            this.tablaGraficos.Controls.Add(this.panelBarras, 0, 0);
+            this.tablaGraficos.Controls.Add(this.panelEstados, 1, 0);
             //
             // panelBarras
             //
-            this.panelBarras.ColorBorde = ReservasHotel.UI.Controles.Paleta.BordeSuave;
-            this.panelBarras.Controls.Add(this.chartServicios);
-            this.panelBarras.Controls.Add(this.lblTituloBarras);
             this.panelBarras.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelBarras.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
+            this.panelBarras.Margin = new System.Windows.Forms.Padding(0, 0, 24, 0);
             this.panelBarras.Name = "panelBarras";
-            this.panelBarras.Padding = new System.Windows.Forms.Padding(12, 10, 12, 10);
-            this.panelBarras.Radio = 10;
+            this.panelBarras.Padding = new System.Windows.Forms.Padding(24, 80, 24, 24);
             this.panelBarras.TabIndex = 0;
+            this.panelBarras.Controls.Add(this.hostBarras);
+            this.panelBarras.Controls.Add(this.lblSubBarras);
+            this.panelBarras.Controls.Add(this.lblTituloBarras);
             //
-            // chartServicios
+            // hostBarras
             //
-            this.chartServicios.BackColor = System.Drawing.Color.White;
-            this.chartServicios.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.chartServicios.Name = "chartServicios";
-            this.chartServicios.TabIndex = 1;
+            this.hostBarras.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.hostBarras.Name = "hostBarras";
+            this.hostBarras.Padding = new System.Windows.Forms.Padding(0, 16, 0, 0);
+            this.hostBarras.TabIndex = 0;
+            this.hostBarras.Controls.Add(this.barrasIngresos);
+            //
+            // barrasIngresos
+            //
+            this.barrasIngresos.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.barrasIngresos.Name = "barrasIngresos";
+            this.barrasIngresos.TabIndex = 2;
+            //
+            // lblSubBarras
+            //
+            this.lblSubBarras.Font = ReservasHotel.UI.Controles.Tipografia.TextoPequeno;
+            this.lblSubBarras.ForeColor = ReservasHotel.UI.Controles.Paleta.TextoSecundario;
+            this.lblSubBarras.Location = new System.Drawing.Point(24, 56);
+            this.lblSubBarras.Name = "lblSubBarras";
+            this.lblSubBarras.Size = new System.Drawing.Size(400, 20);
+            this.lblSubBarras.TabIndex = 1;
+            this.lblSubBarras.Text = "Distribución de ingresos acumulados por espacio reservable";
+            this.lblSubBarras.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             //
             // lblTituloBarras
             //
-            this.lblTituloBarras.BackColor = System.Drawing.Color.White;
-            this.lblTituloBarras.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblTituloBarras.Font = ReservasHotel.UI.Controles.Tipografia.BotonMediano;
-            this.lblTituloBarras.ForeColor = ReservasHotel.UI.Controles.Paleta.TextoTitulo;
-            this.lblTituloBarras.Height = 28;
+            this.lblTituloBarras.Font = ReservasHotel.UI.Controles.Tipografia.Subtitulo;
+            this.lblTituloBarras.ForeColor = ReservasHotel.UI.Controles.Paleta.Texto;
+            this.lblTituloBarras.Location = new System.Drawing.Point(24, 24);
             this.lblTituloBarras.Name = "lblTituloBarras";
+            this.lblTituloBarras.Size = new System.Drawing.Size(400, 30);
             this.lblTituloBarras.TabIndex = 0;
-            this.lblTituloBarras.Text = "Reservas por habitación";
+            this.lblTituloBarras.Text = "Ingresos por habitación";
             this.lblTituloBarras.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             //
-            // panelDona
+            // panelEstados
             //
-            this.panelDona.ColorBorde = ReservasHotel.UI.Controles.Paleta.BordeSuave;
-            this.panelDona.Controls.Add(this.chartEstados);
-            this.panelDona.Controls.Add(this.lblTituloDona);
-            this.panelDona.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelDona.Margin = new System.Windows.Forms.Padding(0, 8, 0, 0);
-            this.panelDona.Name = "panelDona";
-            this.panelDona.Padding = new System.Windows.Forms.Padding(12, 10, 12, 10);
-            this.panelDona.Radio = 10;
-            this.panelDona.TabIndex = 1;
+            this.panelEstados.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelEstados.Name = "panelEstados";
+            this.panelEstados.Padding = new System.Windows.Forms.Padding(24, 92, 24, 24);
+            this.panelEstados.TabIndex = 1;
+            this.panelEstados.Controls.Add(this.tablaEstados);
+            this.panelEstados.Controls.Add(this.lblSubEstados);
+            this.panelEstados.Controls.Add(this.lblTituloEstados);
             //
-            // chartEstados
+            // tablaEstados
             //
-            this.chartEstados.BackColor = System.Drawing.Color.White;
-            this.chartEstados.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.chartEstados.Name = "chartEstados";
-            this.chartEstados.TabIndex = 1;
+            this.tablaEstados.ColumnCount = 1;
+            this.tablaEstados.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tablaEstados.Dock = System.Windows.Forms.DockStyle.Top;
+            this.tablaEstados.Name = "tablaEstados";
+            this.tablaEstados.RowCount = 3;
+            this.tablaEstados.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 64F));
+            this.tablaEstados.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 64F));
+            this.tablaEstados.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 64F));
+            this.tablaEstados.Size = new System.Drawing.Size(368, 192);
+            this.tablaEstados.TabIndex = 2;
+            this.tablaEstados.Controls.Add(this.cajaConfirmadas, 0, 0);
+            this.tablaEstados.Controls.Add(this.cajaCompletadas, 0, 1);
+            this.tablaEstados.Controls.Add(this.cajaCanceladas, 0, 2);
             //
-            // lblTituloDona
+            // cajaConfirmadas
             //
-            this.lblTituloDona.BackColor = System.Drawing.Color.White;
-            this.lblTituloDona.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblTituloDona.Font = ReservasHotel.UI.Controles.Tipografia.BotonMediano;
-            this.lblTituloDona.ForeColor = ReservasHotel.UI.Controles.Paleta.TextoTitulo;
-            this.lblTituloDona.Height = 28;
-            this.lblTituloDona.Name = "lblTituloDona";
-            this.lblTituloDona.TabIndex = 0;
-            this.lblTituloDona.Text = "Reservas por estado";
-            this.lblTituloDona.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.cajaConfirmadas.ColorRelleno = ReservasHotel.UI.Controles.Paleta.SuperficieBaja;
+            this.cajaConfirmadas.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.cajaConfirmadas.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
+            this.cajaConfirmadas.Name = "cajaConfirmadas";
+            this.cajaConfirmadas.Radio = 12;
+            this.cajaConfirmadas.TabIndex = 0;
+            this.cajaConfirmadas.Controls.Add(this.lblEstConfirmadasPorcentaje);
+            this.cajaConfirmadas.Controls.Add(this.lblEstConfirmadasCantidad);
+            this.cajaConfirmadas.Controls.Add(this.lblEstConfirmadasNombre);
+            //
+            // lblEstConfirmadasPorcentaje
+            //
+            this.lblEstConfirmadasPorcentaje.Font = ReservasHotel.UI.Controles.Tipografia.Mono;
+            this.lblEstConfirmadasPorcentaje.ForeColor = ReservasHotel.UI.Controles.Paleta.TextoSecundario;
+            this.lblEstConfirmadasPorcentaje.Name = "lblEstConfirmadasPorcentaje";
+            this.lblEstConfirmadasPorcentaje.Size = new System.Drawing.Size(74, 56);
+            this.lblEstConfirmadasPorcentaje.TabIndex = 2;
+            this.lblEstConfirmadasPorcentaje.Text = "0.0 %";
+            this.lblEstConfirmadasPorcentaje.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lblEstConfirmadasPorcentaje.Location = new System.Drawing.Point(278, 0);
+            this.lblEstConfirmadasPorcentaje.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            //
+            // lblEstConfirmadasCantidad
+            //
+            this.lblEstConfirmadasCantidad.Font = ReservasHotel.UI.Controles.Tipografia.Subtitulo;
+            this.lblEstConfirmadasCantidad.ForeColor = ReservasHotel.UI.Controles.Paleta.Texto;
+            this.lblEstConfirmadasCantidad.Name = "lblEstConfirmadasCantidad";
+            this.lblEstConfirmadasCantidad.Size = new System.Drawing.Size(44, 56);
+            this.lblEstConfirmadasCantidad.TabIndex = 1;
+            this.lblEstConfirmadasCantidad.Text = "0";
+            this.lblEstConfirmadasCantidad.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lblEstConfirmadasCantidad.Location = new System.Drawing.Point(230, 0);
+            this.lblEstConfirmadasCantidad.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            //
+            // lblEstConfirmadasNombre
+            //
+            this.lblEstConfirmadasNombre.Font = ReservasHotel.UI.Controles.Tipografia.EtiquetaPequena;
+            this.lblEstConfirmadasNombre.ForeColor = ReservasHotel.UI.Controles.Paleta.Secundario;
+            this.lblEstConfirmadasNombre.Location = new System.Drawing.Point(16, 0);
+            this.lblEstConfirmadasNombre.Name = "lblEstConfirmadasNombre";
+            this.lblEstConfirmadasNombre.Size = new System.Drawing.Size(140, 56);
+            this.lblEstConfirmadasNombre.TabIndex = 0;
+            this.lblEstConfirmadasNombre.Text = "Confirmadas";
+            this.lblEstConfirmadasNombre.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
+            // cajaCompletadas
+            //
+            this.cajaCompletadas.ColorRelleno = ReservasHotel.UI.Controles.Paleta.SuperficieBaja;
+            this.cajaCompletadas.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.cajaCompletadas.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
+            this.cajaCompletadas.Name = "cajaCompletadas";
+            this.cajaCompletadas.Radio = 12;
+            this.cajaCompletadas.TabIndex = 1;
+            this.cajaCompletadas.Controls.Add(this.lblEstCompletadasPorcentaje);
+            this.cajaCompletadas.Controls.Add(this.lblEstCompletadasCantidad);
+            this.cajaCompletadas.Controls.Add(this.lblEstCompletadasNombre);
+            //
+            // lblEstCompletadasPorcentaje
+            //
+            this.lblEstCompletadasPorcentaje.Font = ReservasHotel.UI.Controles.Tipografia.Mono;
+            this.lblEstCompletadasPorcentaje.ForeColor = ReservasHotel.UI.Controles.Paleta.TextoSecundario;
+            this.lblEstCompletadasPorcentaje.Name = "lblEstCompletadasPorcentaje";
+            this.lblEstCompletadasPorcentaje.Size = new System.Drawing.Size(74, 56);
+            this.lblEstCompletadasPorcentaje.TabIndex = 2;
+            this.lblEstCompletadasPorcentaje.Text = "0.0 %";
+            this.lblEstCompletadasPorcentaje.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lblEstCompletadasPorcentaje.Location = new System.Drawing.Point(278, 0);
+            this.lblEstCompletadasPorcentaje.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            //
+            // lblEstCompletadasCantidad
+            //
+            this.lblEstCompletadasCantidad.Font = ReservasHotel.UI.Controles.Tipografia.Subtitulo;
+            this.lblEstCompletadasCantidad.ForeColor = ReservasHotel.UI.Controles.Paleta.Texto;
+            this.lblEstCompletadasCantidad.Name = "lblEstCompletadasCantidad";
+            this.lblEstCompletadasCantidad.Size = new System.Drawing.Size(44, 56);
+            this.lblEstCompletadasCantidad.TabIndex = 1;
+            this.lblEstCompletadasCantidad.Text = "0";
+            this.lblEstCompletadasCantidad.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lblEstCompletadasCantidad.Location = new System.Drawing.Point(230, 0);
+            this.lblEstCompletadasCantidad.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            //
+            // lblEstCompletadasNombre
+            //
+            this.lblEstCompletadasNombre.Font = ReservasHotel.UI.Controles.Tipografia.EtiquetaPequena;
+            this.lblEstCompletadasNombre.ForeColor = ReservasHotel.UI.Controles.Paleta.Primario;
+            this.lblEstCompletadasNombre.Location = new System.Drawing.Point(16, 0);
+            this.lblEstCompletadasNombre.Name = "lblEstCompletadasNombre";
+            this.lblEstCompletadasNombre.Size = new System.Drawing.Size(140, 56);
+            this.lblEstCompletadasNombre.TabIndex = 0;
+            this.lblEstCompletadasNombre.Text = "Completadas";
+            this.lblEstCompletadasNombre.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
+            // cajaCanceladas
+            //
+            this.cajaCanceladas.ColorRelleno = ReservasHotel.UI.Controles.Paleta.SuperficieBaja;
+            this.cajaCanceladas.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.cajaCanceladas.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
+            this.cajaCanceladas.Name = "cajaCanceladas";
+            this.cajaCanceladas.Radio = 12;
+            this.cajaCanceladas.TabIndex = 2;
+            this.cajaCanceladas.Controls.Add(this.lblEstCanceladasPorcentaje);
+            this.cajaCanceladas.Controls.Add(this.lblEstCanceladasCantidad);
+            this.cajaCanceladas.Controls.Add(this.lblEstCanceladasNombre);
+            //
+            // lblEstCanceladasPorcentaje
+            //
+            this.lblEstCanceladasPorcentaje.Font = ReservasHotel.UI.Controles.Tipografia.Mono;
+            this.lblEstCanceladasPorcentaje.ForeColor = ReservasHotel.UI.Controles.Paleta.TextoSecundario;
+            this.lblEstCanceladasPorcentaje.Name = "lblEstCanceladasPorcentaje";
+            this.lblEstCanceladasPorcentaje.Size = new System.Drawing.Size(74, 56);
+            this.lblEstCanceladasPorcentaje.TabIndex = 2;
+            this.lblEstCanceladasPorcentaje.Text = "0.0 %";
+            this.lblEstCanceladasPorcentaje.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lblEstCanceladasPorcentaje.Location = new System.Drawing.Point(278, 0);
+            this.lblEstCanceladasPorcentaje.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            //
+            // lblEstCanceladasCantidad
+            //
+            this.lblEstCanceladasCantidad.Font = ReservasHotel.UI.Controles.Tipografia.Subtitulo;
+            this.lblEstCanceladasCantidad.ForeColor = ReservasHotel.UI.Controles.Paleta.Texto;
+            this.lblEstCanceladasCantidad.Name = "lblEstCanceladasCantidad";
+            this.lblEstCanceladasCantidad.Size = new System.Drawing.Size(44, 56);
+            this.lblEstCanceladasCantidad.TabIndex = 1;
+            this.lblEstCanceladasCantidad.Text = "0";
+            this.lblEstCanceladasCantidad.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lblEstCanceladasCantidad.Location = new System.Drawing.Point(230, 0);
+            this.lblEstCanceladasCantidad.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            //
+            // lblEstCanceladasNombre
+            //
+            this.lblEstCanceladasNombre.Font = ReservasHotel.UI.Controles.Tipografia.EtiquetaPequena;
+            this.lblEstCanceladasNombre.ForeColor = ReservasHotel.UI.Controles.Paleta.Error;
+            this.lblEstCanceladasNombre.Location = new System.Drawing.Point(16, 0);
+            this.lblEstCanceladasNombre.Name = "lblEstCanceladasNombre";
+            this.lblEstCanceladasNombre.Size = new System.Drawing.Size(140, 56);
+            this.lblEstCanceladasNombre.TabIndex = 0;
+            this.lblEstCanceladasNombre.Text = "Canceladas";
+            this.lblEstCanceladasNombre.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
+            // lblSubEstados
+            //
+            this.lblSubEstados.Font = ReservasHotel.UI.Controles.Tipografia.TextoPequeno;
+            this.lblSubEstados.ForeColor = ReservasHotel.UI.Controles.Paleta.TextoSecundario;
+            this.lblSubEstados.Location = new System.Drawing.Point(24, 56);
+            this.lblSubEstados.Name = "lblSubEstados";
+            this.lblSubEstados.Size = new System.Drawing.Size(400, 20);
+            this.lblSubEstados.TabIndex = 1;
+            this.lblSubEstados.Text = "Desglose de las 0 reservas registradas";
+            this.lblSubEstados.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
+            // lblTituloEstados
+            //
+            this.lblTituloEstados.Font = ReservasHotel.UI.Controles.Tipografia.Subtitulo;
+            this.lblTituloEstados.ForeColor = ReservasHotel.UI.Controles.Paleta.Texto;
+            this.lblTituloEstados.Location = new System.Drawing.Point(24, 24);
+            this.lblTituloEstados.Name = "lblTituloEstados";
+            this.lblTituloEstados.Size = new System.Drawing.Size(400, 30);
+            this.lblTituloEstados.TabIndex = 0;
+            this.lblTituloEstados.Text = "Estado de reservas";
+            this.lblTituloEstados.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             //
             // espaciador2
             //
             this.espaciador2.Dock = System.Windows.Forms.DockStyle.Top;
-            this.espaciador2.Height = 16;
             this.espaciador2.Name = "espaciador2";
+            this.espaciador2.Size = new System.Drawing.Size(100, 24);
             this.espaciador2.TabIndex = 3;
             //
             // tablaTarjetas
             //
-            this.tablaTarjetas.ColumnCount = 5;
-            this.tablaTarjetas.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
-            this.tablaTarjetas.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
-            this.tablaTarjetas.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
-            this.tablaTarjetas.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
-            this.tablaTarjetas.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
-            this.tablaTarjetas.Controls.Add(this.tarjetaTotal, 0, 0);
-            this.tablaTarjetas.Controls.Add(this.tarjetaCanceladas, 1, 0);
-            this.tablaTarjetas.Controls.Add(this.tarjetaConfirmadas, 2, 0);
-            this.tablaTarjetas.Controls.Add(this.tarjetaIngresos, 3, 0);
-            this.tablaTarjetas.Controls.Add(this.tarjetaNoches, 4, 0);
+            this.tablaTarjetas.ColumnCount = 4;
+            this.tablaTarjetas.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tablaTarjetas.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tablaTarjetas.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tablaTarjetas.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
             this.tablaTarjetas.Dock = System.Windows.Forms.DockStyle.Top;
-            this.tablaTarjetas.Height = 96;
             this.tablaTarjetas.Name = "tablaTarjetas";
             this.tablaTarjetas.RowCount = 1;
             this.tablaTarjetas.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tablaTarjetas.Size = new System.Drawing.Size(999, 120);
             this.tablaTarjetas.TabIndex = 2;
-            //
-            // tarjetaTotal
-            //
-            this.tarjetaTotal.ColorAcento = ReservasHotel.UI.Controles.Paleta.Turquesa;
-            this.tarjetaTotal.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tarjetaTotal.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
-            this.tarjetaTotal.Name = "tarjetaTotal";
-            this.tarjetaTotal.TabIndex = 0;
-            this.tarjetaTotal.Titulo = "Total de reservas";
-            //
-            // tarjetaCanceladas
-            //
-            this.tarjetaCanceladas.ColorAcento = ReservasHotel.UI.Controles.Paleta.Peligro;
-            this.tarjetaCanceladas.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tarjetaCanceladas.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
-            this.tarjetaCanceladas.Name = "tarjetaCanceladas";
-            this.tarjetaCanceladas.TabIndex = 1;
-            this.tarjetaCanceladas.Titulo = "Canceladas";
-            //
-            // tarjetaConfirmadas
-            //
-            this.tarjetaConfirmadas.ColorAcento = ReservasHotel.UI.Controles.Paleta.AzulIcono;
-            this.tarjetaConfirmadas.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tarjetaConfirmadas.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
-            this.tarjetaConfirmadas.Name = "tarjetaConfirmadas";
-            this.tarjetaConfirmadas.TabIndex = 2;
-            this.tarjetaConfirmadas.Titulo = "Confirmadas";
+            this.tablaTarjetas.Controls.Add(this.tarjetaIngresos, 0, 0);
+            this.tablaTarjetas.Controls.Add(this.tarjetaNoches, 1, 0);
+            this.tablaTarjetas.Controls.Add(this.tarjetaCancelacion, 2, 0);
+            this.tablaTarjetas.Controls.Add(this.tarjetaPromedio, 3, 0);
             //
             // tarjetaIngresos
             //
-            this.tarjetaIngresos.ColorAcento = ReservasHotel.UI.Controles.Paleta.Dorado;
             this.tarjetaIngresos.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tarjetaIngresos.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
+            this.tarjetaIngresos.Icono = ReservasHotel.UI.Controles.Icono.Pagos;
+            this.tarjetaIngresos.Margin = new System.Windows.Forms.Padding(0, 0, 16, 0);
             this.tarjetaIngresos.Name = "tarjetaIngresos";
-            this.tarjetaIngresos.TabIndex = 3;
-            this.tarjetaIngresos.Titulo = "Ingresos estimados";
+            this.tarjetaIngresos.TabIndex = 0;
+            this.tarjetaIngresos.Titulo = "Ingresos totales";
+            this.tarjetaIngresos.Tono = ReservasHotel.UI.Controles.TonoPastel.Cielo;
             //
             // tarjetaNoches
             //
-            this.tarjetaNoches.ColorAcento = ReservasHotel.UI.Controles.Paleta.Neutro;
             this.tarjetaNoches.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tarjetaNoches.Margin = new System.Windows.Forms.Padding(0);
+            this.tarjetaNoches.Icono = ReservasHotel.UI.Controles.Icono.Hotel;
+            this.tarjetaNoches.Margin = new System.Windows.Forms.Padding(0, 0, 16, 0);
             this.tarjetaNoches.Name = "tarjetaNoches";
-            this.tarjetaNoches.TabIndex = 4;
+            this.tarjetaNoches.TabIndex = 1;
             this.tarjetaNoches.Titulo = "Noches vendidas";
+            this.tarjetaNoches.Tono = ReservasHotel.UI.Controles.TonoPastel.Menta;
+            //
+            // tarjetaCancelacion
+            //
+            this.tarjetaCancelacion.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tarjetaCancelacion.Icono = ReservasHotel.UI.Controles.Icono.EventoCancelado;
+            this.tarjetaCancelacion.Margin = new System.Windows.Forms.Padding(0, 0, 16, 0);
+            this.tarjetaCancelacion.Name = "tarjetaCancelacion";
+            this.tarjetaCancelacion.TabIndex = 2;
+            this.tarjetaCancelacion.Titulo = "Tasa de cancelación";
+            this.tarjetaCancelacion.Tono = ReservasHotel.UI.Controles.TonoPastel.Rosa;
+            //
+            // tarjetaPromedio
+            //
+            this.tarjetaPromedio.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tarjetaPromedio.Icono = ReservasHotel.UI.Controles.Icono.Tendencia;
+            this.tarjetaPromedio.Margin = new System.Windows.Forms.Padding(0);
+            this.tarjetaPromedio.Name = "tarjetaPromedio";
+            this.tarjetaPromedio.TabIndex = 3;
+            this.tarjetaPromedio.Titulo = "Ingreso promedio";
+            this.tarjetaPromedio.Tono = ReservasHotel.UI.Controles.TonoPastel.Ambar;
             //
             // espaciador1
             //
             this.espaciador1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.espaciador1.Height = 16;
             this.espaciador1.Name = "espaciador1";
+            this.espaciador1.Size = new System.Drawing.Size(100, 24);
             this.espaciador1.TabIndex = 1;
             //
             // panelFiltros
             //
-            this.panelFiltros.ColorBorde = ReservasHotel.UI.Controles.Paleta.BordeSuave;
+            this.panelFiltros.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelFiltros.Name = "panelFiltros";
+            this.panelFiltros.Size = new System.Drawing.Size(999, 96);
+            this.panelFiltros.TabIndex = 0;
             this.panelFiltros.Controls.Add(this.botonLimpiar);
             this.panelFiltros.Controls.Add(this.botonGenerar);
-            this.panelFiltros.Controls.Add(this.comboEstado);
+            this.panelFiltros.Controls.Add(this.marcoEstado);
             this.panelFiltros.Controls.Add(this.lblEstado);
-            this.panelFiltros.Controls.Add(this.comboUsuario);
+            this.panelFiltros.Controls.Add(this.marcoUsuario);
             this.panelFiltros.Controls.Add(this.lblUsuario);
-            this.panelFiltros.Controls.Add(this.dtpHasta);
+            this.panelFiltros.Controls.Add(this.marcoHasta);
             this.panelFiltros.Controls.Add(this.lblHasta);
-            this.panelFiltros.Controls.Add(this.dtpDesde);
+            this.panelFiltros.Controls.Add(this.marcoDesde);
             this.panelFiltros.Controls.Add(this.lblDesde);
-            this.panelFiltros.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelFiltros.Height = 80;
-            this.panelFiltros.Name = "panelFiltros";
-            this.panelFiltros.Radio = 10;
-            this.panelFiltros.TabIndex = 0;
             //
             // botonLimpiar
             //
-            this.botonLimpiar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.botonLimpiar.BackColor = System.Drawing.Color.White;
-            this.botonLimpiar.Font = ReservasHotel.UI.Controles.Tipografia.BotonMediano;
-            this.botonLimpiar.Location = new System.Drawing.Point(766, 28);
+            this.botonLimpiar.Estilo = ReservasHotel.UI.Controles.EstiloBoton.Secundario;
             this.botonLimpiar.Name = "botonLimpiar";
-            this.botonLimpiar.Primario = false;
-            this.botonLimpiar.Size = new System.Drawing.Size(110, 38);
+            this.botonLimpiar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.botonLimpiar.Location = new System.Drawing.Point(879, 38);
+            this.botonLimpiar.Size = new System.Drawing.Size(96, 40);
             this.botonLimpiar.TabIndex = 9;
             this.botonLimpiar.Text = "Limpiar";
             //
             // botonGenerar
             //
-            this.botonGenerar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.botonGenerar.BackColor = System.Drawing.Color.White;
-            this.botonGenerar.Font = ReservasHotel.UI.Controles.Tipografia.BotonMediano;
-            this.botonGenerar.Location = new System.Drawing.Point(626, 28);
             this.botonGenerar.Name = "botonGenerar";
-            this.botonGenerar.Size = new System.Drawing.Size(130, 38);
+            this.botonGenerar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.botonGenerar.Location = new System.Drawing.Point(767, 38);
+            this.botonGenerar.Size = new System.Drawing.Size(104, 40);
             this.botonGenerar.TabIndex = 8;
             this.botonGenerar.Text = "Generar";
             //
+            // marcoEstado
+            //
+            this.marcoEstado.Location = new System.Drawing.Point(520, 38);
+            this.marcoEstado.Name = "marcoEstado";
+            this.marcoEstado.Size = new System.Drawing.Size(140, 40);
+            this.marcoEstado.TabIndex = 7;
+            this.marcoEstado.Controls.Add(this.comboEstado);
+            //
             // comboEstado
             //
+            this.comboEstado.BackColor = ReservasHotel.UI.Controles.Paleta.SuperficieBaja;
             this.comboEstado.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboEstado.Font = ReservasHotel.UI.Controles.Tipografia.Texto;
-            this.comboEstado.Location = new System.Drawing.Point(462, 34);
+            this.comboEstado.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.comboEstado.Font = ReservasHotel.UI.Controles.Tipografia.Entrada;
+            this.comboEstado.ForeColor = ReservasHotel.UI.Controles.Paleta.Texto;
+            this.comboEstado.FormattingEnabled = true;
+            this.comboEstado.Location = new System.Drawing.Point(10, 6);
             this.comboEstado.Name = "comboEstado";
-            this.comboEstado.Size = new System.Drawing.Size(130, 25);
-            this.comboEstado.TabIndex = 7;
+            this.comboEstado.Size = new System.Drawing.Size(120, 27);
+            this.comboEstado.TabIndex = 0;
             //
             // lblEstado
             //
-            this.lblEstado.BackColor = System.Drawing.Color.White;
-            this.lblEstado.Location = new System.Drawing.Point(462, 12);
+            this.lblEstado.Location = new System.Drawing.Point(520, 16);
             this.lblEstado.Name = "lblEstado";
-            this.lblEstado.Size = new System.Drawing.Size(130, 18);
+            this.lblEstado.Size = new System.Drawing.Size(140, 20);
             this.lblEstado.TabIndex = 6;
             this.lblEstado.Text = "Estado";
             //
+            // marcoUsuario
+            //
+            this.marcoUsuario.Location = new System.Drawing.Point(348, 38);
+            this.marcoUsuario.Name = "marcoUsuario";
+            this.marcoUsuario.Size = new System.Drawing.Size(160, 40);
+            this.marcoUsuario.TabIndex = 5;
+            this.marcoUsuario.Controls.Add(this.comboUsuario);
+            //
             // comboUsuario
             //
+            this.comboUsuario.BackColor = ReservasHotel.UI.Controles.Paleta.SuperficieBaja;
             this.comboUsuario.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboUsuario.Font = ReservasHotel.UI.Controles.Tipografia.Texto;
-            this.comboUsuario.Location = new System.Drawing.Point(280, 34);
+            this.comboUsuario.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.comboUsuario.Font = ReservasHotel.UI.Controles.Tipografia.Entrada;
+            this.comboUsuario.ForeColor = ReservasHotel.UI.Controles.Paleta.Texto;
+            this.comboUsuario.FormattingEnabled = true;
+            this.comboUsuario.Location = new System.Drawing.Point(10, 6);
             this.comboUsuario.Name = "comboUsuario";
-            this.comboUsuario.Size = new System.Drawing.Size(170, 25);
-            this.comboUsuario.TabIndex = 5;
+            this.comboUsuario.Size = new System.Drawing.Size(140, 27);
+            this.comboUsuario.TabIndex = 0;
             //
             // lblUsuario
             //
-            this.lblUsuario.BackColor = System.Drawing.Color.White;
-            this.lblUsuario.Location = new System.Drawing.Point(280, 12);
+            this.lblUsuario.Location = new System.Drawing.Point(348, 16);
             this.lblUsuario.Name = "lblUsuario";
-            this.lblUsuario.Size = new System.Drawing.Size(170, 18);
+            this.lblUsuario.Size = new System.Drawing.Size(160, 20);
             this.lblUsuario.TabIndex = 4;
             this.lblUsuario.Text = "Cliente";
             //
+            // marcoHasta
+            //
+            this.marcoHasta.Location = new System.Drawing.Point(186, 38);
+            this.marcoHasta.Name = "marcoHasta";
+            this.marcoHasta.Size = new System.Drawing.Size(150, 40);
+            this.marcoHasta.TabIndex = 3;
+            this.marcoHasta.Controls.Add(this.dtpHasta);
+            //
             // dtpHasta
             //
-            this.dtpHasta.Font = ReservasHotel.UI.Controles.Tipografia.Texto;
-            this.dtpHasta.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpHasta.Location = new System.Drawing.Point(148, 34);
+            this.dtpHasta.Font = ReservasHotel.UI.Controles.Tipografia.Entrada;
+            this.dtpHasta.Location = new System.Drawing.Point(10, 8);
             this.dtpHasta.Name = "dtpHasta";
+            this.dtpHasta.Size = new System.Drawing.Size(130, 25);
+            this.dtpHasta.TabIndex = 0;
+            this.dtpHasta.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpHasta.ShowCheckBox = true;
-            this.dtpHasta.Size = new System.Drawing.Size(120, 25);
-            this.dtpHasta.TabIndex = 3;
             //
             // lblHasta
             //
-            this.lblHasta.BackColor = System.Drawing.Color.White;
-            this.lblHasta.Location = new System.Drawing.Point(148, 12);
+            this.lblHasta.Location = new System.Drawing.Point(186, 16);
             this.lblHasta.Name = "lblHasta";
-            this.lblHasta.Size = new System.Drawing.Size(120, 18);
+            this.lblHasta.Size = new System.Drawing.Size(150, 20);
             this.lblHasta.TabIndex = 2;
             this.lblHasta.Text = "Hasta";
             //
+            // marcoDesde
+            //
+            this.marcoDesde.Location = new System.Drawing.Point(24, 38);
+            this.marcoDesde.Name = "marcoDesde";
+            this.marcoDesde.Size = new System.Drawing.Size(150, 40);
+            this.marcoDesde.TabIndex = 1;
+            this.marcoDesde.Controls.Add(this.dtpDesde);
+            //
             // dtpDesde
             //
-            this.dtpDesde.Font = ReservasHotel.UI.Controles.Tipografia.Texto;
-            this.dtpDesde.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpDesde.Location = new System.Drawing.Point(16, 34);
+            this.dtpDesde.Font = ReservasHotel.UI.Controles.Tipografia.Entrada;
+            this.dtpDesde.Location = new System.Drawing.Point(10, 8);
             this.dtpDesde.Name = "dtpDesde";
+            this.dtpDesde.Size = new System.Drawing.Size(130, 25);
+            this.dtpDesde.TabIndex = 0;
+            this.dtpDesde.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpDesde.ShowCheckBox = true;
-            this.dtpDesde.Size = new System.Drawing.Size(120, 25);
-            this.dtpDesde.TabIndex = 1;
             //
             // lblDesde
             //
-            this.lblDesde.BackColor = System.Drawing.Color.White;
-            this.lblDesde.Location = new System.Drawing.Point(16, 12);
+            this.lblDesde.Location = new System.Drawing.Point(24, 16);
             this.lblDesde.Name = "lblDesde";
-            this.lblDesde.Size = new System.Drawing.Size(120, 18);
+            this.lblDesde.Size = new System.Drawing.Size(150, 20);
             this.lblDesde.TabIndex = 0;
             this.lblDesde.Text = "Desde";
+            //
+            // encabezado
+            //
+            this.encabezado.Name = "encabezado";
+            this.encabezado.Subtitulo = "Resumen de ocupación, ingresos y cancelaciones por período";
+            this.encabezado.TabIndex = 0;
+            this.encabezado.Titulo = "Reportes";
+            //
+            // botonExportar
+            //
+            this.botonExportar.Estilo = ReservasHotel.UI.Controles.EstiloBoton.Secundario;
+            this.botonExportar.Icono = ReservasHotel.UI.Controles.Icono.Descargar;
+            this.botonExportar.Name = "botonExportar";
+            this.botonExportar.Size = new System.Drawing.Size(184, 40);
+            this.botonExportar.TabIndex = 0;
+            this.botonExportar.Text = "Exportar resumen";
             //
             // FrmReportes
             //
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(1040, 760);
-            this.Controls.Add(this.panelCuerpo);
-            this.Controls.Add(this.encabezado);
+            this.ClientSize = new System.Drawing.Size(1047, 760);
             this.Name = "FrmReportes";
             this.Text = "Reportes";
+            this.Controls.Add(this.panelCuerpo);
+            this.Controls.Add(this.encabezado);
             this.panelCuerpo.ResumeLayout(false);
-            this.tablaDetalle.ResumeLayout(false);
             this.panelGrid.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.gridReporte)).EndInit();
+            this.marcoGrid.ResumeLayout(false);
+            this.panelTituloDetalle.ResumeLayout(false);
             this.tablaGraficos.ResumeLayout(false);
             this.panelBarras.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.chartServicios)).EndInit();
-            this.panelDona.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.chartEstados)).EndInit();
+            this.hostBarras.ResumeLayout(false);
+            this.panelEstados.ResumeLayout(false);
+            this.tablaEstados.ResumeLayout(false);
+            this.cajaConfirmadas.ResumeLayout(false);
+            this.cajaCompletadas.ResumeLayout(false);
+            this.cajaCanceladas.ResumeLayout(false);
             this.tablaTarjetas.ResumeLayout(false);
             this.panelFiltros.ResumeLayout(false);
+            this.marcoEstado.ResumeLayout(false);
+            this.marcoUsuario.ResumeLayout(false);
+            this.marcoHasta.ResumeLayout(false);
+            this.marcoDesde.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.gridReporte)).EndInit();
             this.ResumeLayout(false);
         }
 
         #endregion
 
-        private ReservasHotel.UI.Controles.EncabezadoModulo encabezado;
         private System.Windows.Forms.Panel panelCuerpo;
-        private System.Windows.Forms.TableLayoutPanel tablaDetalle;
         private ReservasHotel.UI.Controles.PanelRedondeado panelGrid;
+        private ReservasHotel.UI.Controles.PanelRedondeado marcoGrid;
         private System.Windows.Forms.DataGridView gridReporte;
         private System.Windows.Forms.Label lblSinDatos;
+        private System.Windows.Forms.Panel panelTituloDetalle;
+        private System.Windows.Forms.Label lblContadorDetalle;
         private System.Windows.Forms.Label lblTituloDetalle;
+        private System.Windows.Forms.Panel espaciador3;
         private System.Windows.Forms.TableLayoutPanel tablaGraficos;
         private ReservasHotel.UI.Controles.PanelRedondeado panelBarras;
-        private System.Windows.Forms.DataVisualization.Charting.Chart chartServicios;
+        private System.Windows.Forms.Panel hostBarras;
+        private ReservasHotel.UI.Controles.BarrasProgreso barrasIngresos;
+        private System.Windows.Forms.Label lblSubBarras;
         private System.Windows.Forms.Label lblTituloBarras;
-        private ReservasHotel.UI.Controles.PanelRedondeado panelDona;
-        private System.Windows.Forms.DataVisualization.Charting.Chart chartEstados;
-        private System.Windows.Forms.Label lblTituloDona;
+        private ReservasHotel.UI.Controles.PanelRedondeado panelEstados;
+        private System.Windows.Forms.TableLayoutPanel tablaEstados;
+        private ReservasHotel.UI.Controles.PanelRedondeado cajaConfirmadas;
+        private System.Windows.Forms.Label lblEstConfirmadasPorcentaje;
+        private System.Windows.Forms.Label lblEstConfirmadasCantidad;
+        private System.Windows.Forms.Label lblEstConfirmadasNombre;
+        private ReservasHotel.UI.Controles.PanelRedondeado cajaCompletadas;
+        private System.Windows.Forms.Label lblEstCompletadasPorcentaje;
+        private System.Windows.Forms.Label lblEstCompletadasCantidad;
+        private System.Windows.Forms.Label lblEstCompletadasNombre;
+        private ReservasHotel.UI.Controles.PanelRedondeado cajaCanceladas;
+        private System.Windows.Forms.Label lblEstCanceladasPorcentaje;
+        private System.Windows.Forms.Label lblEstCanceladasCantidad;
+        private System.Windows.Forms.Label lblEstCanceladasNombre;
+        private System.Windows.Forms.Label lblSubEstados;
+        private System.Windows.Forms.Label lblTituloEstados;
         private System.Windows.Forms.Panel espaciador2;
         private System.Windows.Forms.TableLayoutPanel tablaTarjetas;
-        private ReservasHotel.UI.Controles.TarjetaIndicador tarjetaTotal;
-        private ReservasHotel.UI.Controles.TarjetaIndicador tarjetaCanceladas;
-        private ReservasHotel.UI.Controles.TarjetaIndicador tarjetaConfirmadas;
         private ReservasHotel.UI.Controles.TarjetaIndicador tarjetaIngresos;
         private ReservasHotel.UI.Controles.TarjetaIndicador tarjetaNoches;
+        private ReservasHotel.UI.Controles.TarjetaIndicador tarjetaCancelacion;
+        private ReservasHotel.UI.Controles.TarjetaIndicador tarjetaPromedio;
         private System.Windows.Forms.Panel espaciador1;
         private ReservasHotel.UI.Controles.PanelRedondeado panelFiltros;
         private ReservasHotel.UI.Controles.Boton botonLimpiar;
         private ReservasHotel.UI.Controles.Boton botonGenerar;
+        private ReservasHotel.UI.Controles.MarcoEntrada marcoEstado;
         private System.Windows.Forms.ComboBox comboEstado;
         private ReservasHotel.UI.Controles.EtiquetaCampo lblEstado;
+        private ReservasHotel.UI.Controles.MarcoEntrada marcoUsuario;
         private System.Windows.Forms.ComboBox comboUsuario;
         private ReservasHotel.UI.Controles.EtiquetaCampo lblUsuario;
+        private ReservasHotel.UI.Controles.MarcoEntrada marcoHasta;
         private System.Windows.Forms.DateTimePicker dtpHasta;
         private ReservasHotel.UI.Controles.EtiquetaCampo lblHasta;
+        private ReservasHotel.UI.Controles.MarcoEntrada marcoDesde;
         private System.Windows.Forms.DateTimePicker dtpDesde;
         private ReservasHotel.UI.Controles.EtiquetaCampo lblDesde;
+        private ReservasHotel.UI.Controles.EncabezadoModulo encabezado;
+        private ReservasHotel.UI.Controles.Boton botonExportar;
     }
 }
