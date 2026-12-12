@@ -35,8 +35,6 @@ namespace ReservasHotel.UI.Controles
             g.EnableHeadersVisualStyles = false;
             g.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
             g.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            g.ColumnHeadersHeight = 38;
-            g.RowTemplate.Height = 34;
             g.ShowCellToolTips = true;
 
             g.ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle
@@ -65,7 +63,41 @@ namespace ReservasHotel.UI.Controles
                 BackColor = Paleta.FilaAlterna
             };
 
+            AjustarMetricas(g);
+            g.HandleCreated += delegate { AjustarMetricas(g); };
+            g.DpiChangedAfterParent += delegate { AjustarMetricas(g); };
+
             ActivarDobleBuffer(g);
+        }
+
+        /// <summary>
+        /// Ajusta cabecera, filas y márgenes al DPI del monitor. Los altos se fijan en
+        /// código después del autoescalado de WinForms, así que deben escalarse aquí.
+        /// </summary>
+        private static void AjustarMetricas(DataGridView g)
+        {
+            float escala = Dpi.Factor(g);
+            int altoCabecera = (int)Math.Round(38 * escala, MidpointRounding.AwayFromZero);
+            int altoFila = (int)Math.Round(34 * escala, MidpointRounding.AwayFromZero);
+            int margen = (int)Math.Round(8 * escala, MidpointRounding.AwayFromZero);
+
+            g.ColumnHeadersHeight = altoCabecera;
+            g.RowTemplate.Height = altoFila;
+
+            if (g.ColumnHeadersDefaultCellStyle != null)
+            {
+                g.ColumnHeadersDefaultCellStyle.Padding = new Padding(margen, 0, 0, 0);
+            }
+
+            if (g.DefaultCellStyle != null)
+            {
+                g.DefaultCellStyle.Padding = new Padding(margen, 0, 0, 0);
+            }
+
+            foreach (DataGridViewRow fila in g.Rows)
+            {
+                fila.Height = altoFila;
+            }
         }
 
         /// <summary>
@@ -130,15 +162,22 @@ namespace ReservasHotel.UI.Controles
                 ColoresEstado(texto, out fondo, out tinta);
 
                 Size medida = TextRenderer.MeasureText(e.Graphics, texto, Tipografia.TextoPequeno);
-                int ancho = medida.Width + 20;
-                int alto = 22;
+                int izquierda = Dpi.Escalar(e.Graphics, 8);
+                int ancho = medida.Width + Dpi.Escalar(e.Graphics, 20);
+                int anchoMaximo = e.CellBounds.Width - izquierda - Dpi.Escalar(e.Graphics, 2);
+                if (ancho > anchoMaximo)
+                {
+                    ancho = Math.Max(1, anchoMaximo);
+                }
+
+                int alto = Math.Min(Dpi.Escalar(e.Graphics, 22), e.CellBounds.Height);
                 RectangleF pildora = new RectangleF(
-                    e.CellBounds.Left + 8,
+                    e.CellBounds.Left + izquierda,
                     e.CellBounds.Top + (e.CellBounds.Height - alto) / 2f,
                     ancho, alto);
 
                 e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-                using (GraphicsPath forma = Trazados.Redondeado(pildora, 11f))
+                using (GraphicsPath forma = Trazados.Redondeado(pildora, alto / 2f))
                 using (SolidBrush relleno = new SolidBrush(fondo))
                 {
                     e.Graphics.FillPath(relleno, forma);

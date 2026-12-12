@@ -10,6 +10,11 @@ namespace ReservasHotel.UI
     {
         public static bool CorreoValido(string correo)
         {
+            if (string.IsNullOrWhiteSpace(correo))
+            {
+                return false;
+            }
+
             try
             {
                 MailAddress direccion = new MailAddress(correo);

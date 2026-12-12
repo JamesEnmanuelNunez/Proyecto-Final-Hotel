@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -58,8 +59,10 @@ namespace ReservasHotel.UI.Controles
             Graphics g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
 
-            RectangleF barra = new RectangleF(0f, 14f, 4f, Height - 28f);
-            using (GraphicsPath forma = Trazados.Redondeado(barra, 2f))
+            float escala = Dpi.Factor(g);
+            RectangleF barra = new RectangleF(0f, 14f * escala, 4f * escala,
+                Height - 28f * escala);
+            using (GraphicsPath forma = Trazados.Redondeado(barra, 2f * escala))
             using (SolidBrush pincel = new SolidBrush(_colorAcento))
             {
                 g.FillPath(pincel, forma);
@@ -68,15 +71,29 @@ namespace ReservasHotel.UI.Controles
             const TextFormatFlags formato = TextFormatFlags.NoPadding | TextFormatFlags.SingleLine |
                 TextFormatFlags.EndEllipsis | TextFormatFlags.Left;
 
+            // Los altos se calculan con la fuente real para que el texto nunca quede
+            // recortado cuando la pantalla está al 125 %, 150 %, etc.
+            int margenIzq = Dpi.Escalar(g, 18);
+            int ancho = Math.Max(1, Width - margenIzq - Dpi.Escalar(g, 10));
+            int yTitulo = Dpi.Escalar(g, 10);
+            int altoTitulo = (int)Math.Ceiling(Tipografia.Etiqueta.GetHeight(g)) + Dpi.Escalar(g, 2);
+            int yValor = yTitulo + altoTitulo + Dpi.Escalar(g, 2);
+            int altoValor = (int)Math.Ceiling(Tipografia.Titulo.GetHeight(g)) + Dpi.Escalar(g, 4);
+            int altoNota = (int)Math.Ceiling(Tipografia.Micro.GetHeight(g)) + Dpi.Escalar(g, 2);
+            int yNota = Height - altoNota - Dpi.Escalar(g, 8);
+
             TextRenderer.DrawText(g, _titulo, Tipografia.Etiqueta,
-                new Rectangle(18, 12, Width - 28, 20), Paleta.TextoSecundario, formato);
+                new Rectangle(margenIzq, yTitulo, ancho, altoTitulo),
+                Paleta.TextoSecundario, formato);
             TextRenderer.DrawText(g, _valor, Tipografia.Titulo,
-                new Rectangle(18, 34, Width - 28, 34), Paleta.TextoTitulo, formato);
+                new Rectangle(margenIzq, yValor, ancho, altoValor),
+                Paleta.TextoTitulo, formato);
 
             if (_nota.Length > 0)
             {
                 TextRenderer.DrawText(g, _nota, Tipografia.Micro,
-                    new Rectangle(18, Height - 26, Width - 28, 18), Paleta.TextoSecundario, formato);
+                    new Rectangle(margenIzq, yNota, ancho, altoNota),
+                    Paleta.TextoSecundario, formato);
             }
         }
     }

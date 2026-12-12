@@ -65,15 +65,28 @@ namespace ReservasHotel.UI.Controles
             const TextFormatFlags formato = TextFormatFlags.NoPadding | TextFormatFlags.SingleLine |
                 TextFormatFlags.EndEllipsis | TextFormatFlags.Left;
 
-            int ancho = Math.Max(100, Width - _acciones.Width - 60);
+            int margen = Dpi.Escalar(g, 24);
+            int ancho = Math.Max(100, Width - _acciones.Width - Dpi.Escalar(g, 60));
+
+            // Los rectángulos se derivan del alto real de cada fuente para respetar
+            // el escalado de Windows (125 %, 150 %, etc.).
+            int yTitulo = Dpi.Escalar(g, 14);
+            int altoTitulo = (int)Math.Ceiling(Tipografia.Titulo.GetHeight(g)) + Dpi.Escalar(g, 2);
+            int ySub = yTitulo + altoTitulo;
+            int altoSub = (int)Math.Ceiling(Tipografia.Subtitulo.GetHeight(g)) + Dpi.Escalar(g, 2);
+
             TextRenderer.DrawText(g, _titulo, Tipografia.Titulo,
-                new Rectangle(24, 14, ancho, 34), Paleta.TextoTitulo, formato);
-            TextRenderer.DrawText(g, _subtitulo, Tipografia.Subtitulo,
-                new Rectangle(24, 48, ancho, 22), Paleta.TextoSecundario, formato);
+                new Rectangle(margen, yTitulo, ancho, altoTitulo), Paleta.TextoTitulo, formato);
+
+            if (_subtitulo.Length > 0)
+            {
+                TextRenderer.DrawText(g, _subtitulo, Tipografia.Subtitulo,
+                    new Rectangle(margen, ySub, ancho, altoSub), Paleta.TextoSecundario, formato);
+            }
 
             using (Pen separador = new Pen(Paleta.GrisSeparador))
             {
-                g.DrawLine(separador, 24, Height - 1, Width - 24, Height - 1);
+                g.DrawLine(separador, margen, Height - 1, Width - margen, Height - 1);
             }
         }
     }
