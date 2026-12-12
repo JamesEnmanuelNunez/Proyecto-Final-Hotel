@@ -43,5 +43,24 @@ namespace ReservasHotel.UI.Controles
         public static readonly Color AzulAvisoBorde = Color.FromArgb(0xB7, 0xD1, 0xF2);
         public static readonly Color AzulAvisoTexto = Color.FromArgb(0x1D, 0x4F, 0xB8);
         public static readonly Color IconoTarjetaFondo = Color.FromArgb(0xE2, 0xEF, 0xFA);
+
+        // Contenido de la aplicación
+        public static readonly Color FondoContenido = GrisFondo;
+        public static readonly Color FilaAlterna = Color.FromArgb(0xF8, 0xFA, 0xFC);
+        public static readonly Color SeleccionFila = Color.FromArgb(0xD7, 0xEC, 0xEF);
+
+        // Estados
+        public static readonly Color Exito = Color.FromArgb(0x15, 0x80, 0x3D);
+        public static readonly Color ExitoFondo = Color.FromArgb(0xDC, 0xFC, 0xE7);
+        public static readonly Color Peligro = Color.FromArgb(0xB9, 0x1C, 0x1C);
+        public static readonly Color PeligroFondo = Color.FromArgb(0xFE, 0xE2, 0xE2);
+        public static readonly Color Neutro = Color.FromArgb(0x47, 0x55, 0x69);
+        public static readonly Color NeutroFondo = Color.FromArgb(0xE2, 0xE8, 0xF0);
+        public static readonly Color TurquesaFondo = Color.FromArgb(0xD5, 0xEE, 0xF1);
+        public static readonly Color DoradoFondo = Color.FromArgb(0xFB, 0xEF, 0xCF);
+
+        // Barra lateral
+        public static readonly Color NavActivo = Color.FromArgb(0x24, 0x39, 0x5A);
+        public static readonly Color NavHover = Color.FromArgb(0x22, 0x34, 0x4F);
     }
 }

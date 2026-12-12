@@ -2,7 +2,7 @@
 
 **Fecha de revisión:** 2026-12-12.
 **Referencia:** `docs/06-requisitos-del-profesor.md`.
-**Estado:** backend completo; interfaz gráfica y video a cargo del frontend.
+**Estado:** backend e interfaz implementados y compilando; falta la prueba visual en Visual Studio, el video y el zip.
 
 ## 1. Base de datos y procedimientos — ✅ completo
 
@@ -31,7 +31,7 @@
 - [x] Compilación Release: **0 errores, 0 warnings**.
 - [x] Backend compatible con la UI en **.NET Framework 4.8**.
 - [x] 11 pruebas automatizadas pasan, incluidas integración real con SQL Server.
-- [ ] UI sin SQL: pendiente de los formularios del frontend.
+- [x] UI sin SQL: `grep -rn "SqlConnection\|System.Data.SqlClient\|ReservasHotel.DAL" src/ReservasHotel.UI` devuelve 0 resultados.
 
 **Evidencia:** `src/ReservasHotel.Entities`, `src/ReservasHotel.DAL`,
 `src/ReservasHotel.BL`, `src/ReservasHotel.Tests`.
@@ -45,7 +45,7 @@
 - [x] Permisos de Administrador revalidados en BL.
 - [x] Cliente solo lista y modifica sus propias reservas.
 - [x] Solo Administrador completa reservas.
-- [ ] Ocultar/mostrar módulos en la UI: pendiente del frontend.
+- [x] Ocultar/mostrar módulos en la UI: `FrmPrincipal` oculta Habitaciones y Usuarios al Cliente (la BL lo revalida).
 
 ## 4. Funcionalidad — ✅ backend completo
 
@@ -73,7 +73,7 @@
 - [x] Completar reserva (solo Administrador).
 - [x] Consulta de disponibilidad.
 - [x] Cliente nunca puede reservar ni modificar para otro usuario.
-- [ ] Formularios y grid operativo: pendiente del frontend.
+- [x] Formularios y grid operativo: `FrmReservas` (alta, reprogramar, cancelar, completar). Pendiente de prueba visual.
 
 ### Correo
 
@@ -92,31 +92,31 @@
 - [x] Ingresos estimados y noches vendidas.
 - [x] Agrupación por servicio para gráfico de barras.
 - [x] Agrupación por estado para gráfico circular.
-- [ ] `DataGridView` y gráficos: pendiente del frontend.
+- [x] `DataGridView` y gráficos: `FrmReportes` (barras por habitación y dona por estado). Pendiente de prueba visual.
 
-## 5. Formularios requeridos — 🔨 pendiente del frontend
+## 5. Formularios requeridos — ✅ implementados (prueba visual pendiente)
 
-- [ ] `FrmLogin`.
-- [ ] `FrmPrincipal`.
-- [ ] `FrmReservas`.
-- [ ] `FrmServicios` / `FrmHabitaciones`.
-- [ ] `FrmUsuarios`.
-- [ ] `FrmReportes`.
+- [x] `FrmLogin`.
+- [x] `FrmPrincipal` (con `FrmInicio`).
+- [x] `FrmReservas` (con `FrmReprogramar`).
+- [x] `FrmServicios` (menú: Habitaciones).
+- [x] `FrmUsuarios` (con `FrmClaveNueva`).
+- [x] `FrmReportes`.
 
 Contrato de integración: `docs/07-contrato-backend.md`.
 Configuración: `src/App.config.ejemplo`.
 
-## 6. Interfaz gráfica profesional — 🔨 pendiente del frontend
+## 6. Interfaz gráfica profesional — ✅ implementada (prueba visual pendiente)
 
-- [ ] Paleta y diseño uniforme.
-- [ ] `DataGridView` solo lectura, fila completa, formato de fecha/moneda.
-- [ ] `ErrorProvider` y `try-catch` en formularios.
-- [ ] Al menos un gráfico con datos.
-- [ ] Mensajes amigables usando `ResultadoOperacion.Mensaje`.
+- [x] Paleta y diseño uniforme (`Controles/Paleta.cs`, `Tipografia.cs`).
+- [x] `DataGridView` solo lectura, fila completa, formato de fecha/moneda (`Controles/EstiloGrid.cs`).
+- [x] `ErrorProvider` y `try-catch` en formularios (`FrmModulo.Llamar`).
+- [x] Al menos un gráfico con datos (dos).
+- [x] Mensajes amigables usando `ResultadoOperacion.Mensaje` (`Mensajes.cs`).
 
 ## 7. Entrega — ⬜ pendiente
 
-- [ ] Proyecto UI agregado a la solución y compilando.
+- [x] Proyecto UI agregado a la solución y compilando.
 - [ ] Zip sin `bin/` ni `obj/`, o repositorio con acceso.
 - [ ] Video de 5–8 minutos.
 - [ ] Verificación final de los tres SPs obligatorios en SSMS.

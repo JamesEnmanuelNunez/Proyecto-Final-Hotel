@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.13.12503.80 stable
+VisualStudioVersion = 18.13.12503.80
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReservasHotel.Entities", "ReservasHotel.Entities\ReservasHotel.Entities.csproj", "{4AF1E256-76AA-4005-8608-B41002EDAE3A}"
 EndProject
@@ -11,7 +11,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReservasHotel.BL", "Reserva
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReservasHotel.Tests", "ReservasHotel.Tests\ReservasHotel.Tests.csproj", "{612A21E3-6128-4469-9A6D-7AF38F6DE5CC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WinFormsApp1", "WinFormsApp1\WinFormsApp1.csproj", "{31639AAB-E092-407D-AB28-F9A508274F00}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReservasHotel.UI", "ReservasHotel.UI\ReservasHotel.UI.csproj", "{1520E174-388E-49DC-BB3F-CE18923B474E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -71,18 +71,18 @@ Global
 		{612A21E3-6128-4469-9A6D-7AF38F6DE5CC}.Release|x64.Build.0 = Release|Any CPU
 		{612A21E3-6128-4469-9A6D-7AF38F6DE5CC}.Release|x86.ActiveCfg = Release|Any CPU
 		{612A21E3-6128-4469-9A6D-7AF38F6DE5CC}.Release|x86.Build.0 = Release|Any CPU
-		{31639AAB-E092-407D-AB28-F9A508274F00}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{31639AAB-E092-407D-AB28-F9A508274F00}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{31639AAB-E092-407D-AB28-F9A508274F00}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{31639AAB-E092-407D-AB28-F9A508274F00}.Debug|x64.Build.0 = Debug|Any CPU
-		{31639AAB-E092-407D-AB28-F9A508274F00}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{31639AAB-E092-407D-AB28-F9A508274F00}.Debug|x86.Build.0 = Debug|Any CPU
-		{31639AAB-E092-407D-AB28-F9A508274F00}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{31639AAB-E092-407D-AB28-F9A508274F00}.Release|Any CPU.Build.0 = Release|Any CPU
-		{31639AAB-E092-407D-AB28-F9A508274F00}.Release|x64.ActiveCfg = Release|Any CPU
-		{31639AAB-E092-407D-AB28-F9A508274F00}.Release|x64.Build.0 = Release|Any CPU
-		{31639AAB-E092-407D-AB28-F9A508274F00}.Release|x86.ActiveCfg = Release|Any CPU
-		{31639AAB-E092-407D-AB28-F9A508274F00}.Release|x86.Build.0 = Release|Any CPU
+		{1520E174-388E-49DC-BB3F-CE18923B474E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1520E174-388E-49DC-BB3F-CE18923B474E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1520E174-388E-49DC-BB3F-CE18923B474E}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{1520E174-388E-49DC-BB3F-CE18923B474E}.Debug|x64.Build.0 = Debug|Any CPU
+		{1520E174-388E-49DC-BB3F-CE18923B474E}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{1520E174-388E-49DC-BB3F-CE18923B474E}.Debug|x86.Build.0 = Debug|Any CPU
+		{1520E174-388E-49DC-BB3F-CE18923B474E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1520E174-388E-49DC-BB3F-CE18923B474E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1520E174-388E-49DC-BB3F-CE18923B474E}.Release|x64.ActiveCfg = Release|Any CPU
+		{1520E174-388E-49DC-BB3F-CE18923B474E}.Release|x64.Build.0 = Release|Any CPU
+		{1520E174-388E-49DC-BB3F-CE18923B474E}.Release|x86.ActiveCfg = Release|Any CPU
+		{1520E174-388E-49DC-BB3F-CE18923B474E}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

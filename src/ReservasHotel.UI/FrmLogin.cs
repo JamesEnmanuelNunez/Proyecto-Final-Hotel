@@ -145,8 +145,6 @@ namespace ReservasHotel.UI
             }
 
             campoContrasena.Texto = string.Empty;
-            MessageBox.Show(this, acceso.Mensaje, "Acceso correcto",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             if (Modal)
             {

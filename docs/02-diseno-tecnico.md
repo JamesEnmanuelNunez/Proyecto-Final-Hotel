@@ -221,7 +221,7 @@ Detalles del `DataGridView` (los 2 puntos de UI): `ReadOnly = true`, `FullRowSel
 
 ## 8. Validación del script (2 minutos en SSMS)
 
-1. Abrir `2026-12-09_ReservasHotel_script.sql` → F5. Al final debe imprimir el resumen y no mostrar
+1. Abrir `sql/01-ReservasHotel-script.sql` → F5. Al final debe imprimir el resumen y no mostrar
    ningún error en rojo.
 2. Abrir `sql/02-ReservasHotel-pruebas.sql` → F5. Deben salir **20 comprobaciones `OK`**, el reporte
    con sus filas y la limpieza final. Cualquier `FALLA` indica un procedimiento mal escrito.

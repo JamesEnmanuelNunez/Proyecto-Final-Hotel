@@ -14,11 +14,11 @@ almacenados, notificaciones por correo y reportes con indicadores y gráficos.
 |---|---|---|
 | 0 | Script SQL + procedimientos + batería de pruebas | ✅ completo |
 | 1 | Backend en capas: Entities, DAL, BL, login, usuarios, habitaciones | ✅ completo |
-| 1 | Formularios: login, principal, usuarios, habitaciones | 🔨 a cargo del frontend |
+| 1 | Formularios: login, principal, usuarios, habitaciones | ✅ implementados (pendiente de prueba visual en VS) |
 | 2 | Backend de reservas: crear, reprogramar, cancelar, completar | ✅ completo |
-| 2 | Formulario de reservas | 🔨 a cargo del frontend |
+| 2 | Formulario de reservas (+ reprogramar) | ✅ implementado (pendiente de prueba visual en VS) |
 | 3 | Backend de correo + reportes con indicadores y agrupaciones | ✅ completo |
-| 3 | Formularios de reportes y gráficos | 🔨 a cargo del frontend |
+| 3 | Formulario de reportes y gráficos | ✅ implementado (pendiente de prueba visual en VS) |
 | 4 | Congelamiento, zip y video | ⬜ pendiente |
 
 La documentación de lógica (`docs/01-logica-del-proyecto.md`) es la fuente única de verdad: si el código
@@ -54,7 +54,7 @@ calculados y la capa de negocio usa exactamente el mismo algoritmo.
 ### Datos sembrados
 
 5 habitaciones (Suite Junior, Habitación Doble, Habitación Sencilla, Suite Presidencial, Salón de
-eventos) y 5 reservas de ejemplo en estados distintos, para que los reportes y los gráficos tengan
+eventos) y 7 reservas de ejemplo en estados distintos, para que los reportes y los gráficos tengan
 contenido desde la primera ejecución.
 
 ---
@@ -78,7 +78,7 @@ contenido desde la primera ejecución.
 ```
 Proyecto-Final-Hotel/
 ├── sql/
-│   ├── 01-ReservasHotel-script.sql      base, tablas, 13 SPs, semilla
+│   ├── 01-ReservasHotel-script.sql      base, tablas, 16 SPs, semilla
 │   └── 02-ReservasHotel-pruebas.sql     20 comprobaciones de los SPs
 ├── docs/
 │   ├── 01-logica-del-proyecto.md        reglas, estados, disponibilidad, errores
@@ -95,6 +95,7 @@ Proyecto-Final-Hotel/
 │   ├── ReservasHotel.DAL/               repositorios, Factory y conexión
 │   ├── ReservasHotel.BL/                reglas, permisos, hash, correo y reportes
 │   ├── ReservasHotel.Tests/             pruebas unitarias e integración
+│   ├── ReservasHotel.UI/                Windows Forms (.NET Framework 4.8): login, principal y módulos
 │   └── App.config.ejemplo               conexión SQL Server y SMTP
 ```
 
@@ -141,6 +142,6 @@ debe importar `System.Data.SqlClient` ni escribir SQL.
 
 - [x] Repositorio con el código y la documentación
 - [x] Script `.sql` reproducible de principio a fin
-- [ ] Solución C# compilando sin warnings
+- [x] Solución C# compilando sin warnings (`dotnet build -c Release`: 0 errores, 0 warnings)
 - [ ] Zip sin `bin/` ni `obj/` (o enlace a este repositorio con acceso habilitado)
 - [ ] Video de 6–7 minutos con login por rol, reserva, choque bloqueado, cancelación, correo y reporte
