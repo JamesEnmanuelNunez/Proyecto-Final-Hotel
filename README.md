@@ -87,7 +87,8 @@ Proyecto-Final-Hotel/
 │   ├── 04-analisis-de-requisitos.md     lectura crítica del enunciado
 │   ├── 05-variante-airbnb.md            alternativa evaluada y descartada
 │   ├── 06-requisitos-del-profesor.md    enunciado oficial guardado como checklist
-│   └── 07-contrato-backend.md           API y App.config para conectar los formularios
+│   ├── 07-contrato-backend.md           API y App.config para conectar los formularios
+│   └── 08-checklist-entrega.md          comparación final contra el enunciado
 ├── src/
 │   ├── ReservasHotel.Backend.sln
 │   ├── ReservasHotel.Entities/          POCO, resultados y sesión
