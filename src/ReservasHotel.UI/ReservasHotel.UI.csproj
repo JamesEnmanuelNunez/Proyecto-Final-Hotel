@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>ReservasHotel.UI</RootNamespace>
+    <AssemblyName>ReservasHotel.UI</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- La interfaz solo conoce Entities y BL: nunca la capa de datos. -->
+  <ItemGroup>
+    <ProjectReference Include="..\ReservasHotel.Entities\ReservasHotel.Entities.csproj" />
+    <ProjectReference Include="..\ReservasHotel.BL\ReservasHotel.BL.csproj" />
+  </ItemGroup>
+
+</Project>
