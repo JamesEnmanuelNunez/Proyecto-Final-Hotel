@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Globalization;
+using System.IO;
 using System.Net;
 using System.Net.Mail;
+using System.Net.Sockets;
 using System.Text;
 using ReservasHotel.Entities;
 
@@ -204,6 +206,9 @@ namespace ReservasHotel.BL
                     mensaje.BodyEncoding = Encoding.UTF8;
                     mensaje.IsBodyHtml = true;
 
+                    // Gmail exige TLS 1.2 o superior; se garantiza aunque Windows no lo ofrezca por defecto.
+                    ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
+
                     cliente.EnableSsl = ssl;
                     cliente.DeliveryMethod = SmtpDeliveryMethod.Network;
                     cliente.Timeout = 10000;
@@ -221,7 +226,9 @@ namespace ReservasHotel.BL
             catch (Exception ex)
             {
                 Bitacora.Escribir("correo.log",
-                    "Fallo SMTP a " + destinatario + ": " + ex.Message + Environment.NewLine + ex);
+                    "Fallo SMTP a " + destinatario + " usando " + host + ":" + puerto +
+                    " ssl=" + ssl + " usuario=" + (string.IsNullOrWhiteSpace(usuario) ? "(ninguno)" : usuario) +
+                    ": " + ex.Message + Environment.NewLine + ex);
                 UltimoError = Explicar(ex, host, puerto);
                 return false;
             }
@@ -229,22 +236,72 @@ namespace ReservasHotel.BL
 
         private static string Explicar(Exception ex, string host, int puerto)
         {
-            string texto = ex.ToString();
-            if (texto.IndexOf("5.7.0", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                texto.IndexOf("5.7.8", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                texto.IndexOf("Authentication", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                texto.IndexOf("Username and Password", StringComparison.OrdinalIgnoreCase) >= 0)
+            // Se decide por el tipo de excepción, no por su texto: los mensajes de .NET
+            // salen traducidos según el idioma de Windows.
+            bool cerrada = false;
+            bool sinConexion = false;
+            bool exigeSsl = false;
+            bool credenciales = false;
+
+            for (Exception actual = ex; actual != null; actual = actual.InnerException)
+            {
+                if (actual is SocketException)
+                {
+                    sinConexion = true;
+                }
+
+                WebException web = actual as WebException;
+                if (web != null && (web.Status == WebExceptionStatus.ConnectFailure ||
+                                    web.Status == WebExceptionStatus.NameResolutionFailure ||
+                                    web.Status == WebExceptionStatus.Timeout))
+                {
+                    sinConexion = true;
+                }
+
+                if (actual is IOException)
+                {
+                    cerrada = true;
+                }
+
+                SmtpException smtp = actual as SmtpException;
+                if (smtp != null)
+                {
+                    if (smtp.StatusCode == SmtpStatusCode.MustIssueStartTlsFirst)
+                    {
+                        exigeSsl = true;
+                    }
+
+                    // El texto de las respuestas del servidor (5.7.x) no se traduce.
+                    string respuesta = smtp.Message ?? string.Empty;
+                    if (respuesta.IndexOf("5.7.0", StringComparison.Ordinal) >= 0 ||
+                        respuesta.IndexOf("5.7.8", StringComparison.Ordinal) >= 0 ||
+                        respuesta.IndexOf("Authentication", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        respuesta.IndexOf("Username and Password", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        credenciales = true;
+                    }
+                }
+            }
+
+            if (credenciales)
             {
                 return "el servidor rechazó el usuario o la contraseña de aplicación.";
             }
 
-            if (texto.IndexOf("Failure sending mail", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                texto.IndexOf("timed out", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                texto.IndexOf("actively refused", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                texto.IndexOf("No connection", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                texto.IndexOf("No such host", StringComparison.OrdinalIgnoreCase) >= 0)
+            if (exigeSsl)
+            {
+                return "el servidor exige conexión segura: ponga smtpSsl en true.";
+            }
+
+            if (sinConexion)
             {
                 return "no se pudo conectar a " + host + ":" + puerto + ".";
+            }
+
+            if (cerrada)
+            {
+                return "el servidor " + host + ":" + puerto + " cerró la conexión. Verifique el puerto (587 con " +
+                       "smtpSsl=true) y que ningún antivirus o firewall esté inspeccionando el correo.";
             }
 
             return ex.Message;
