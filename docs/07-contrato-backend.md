@@ -245,6 +245,19 @@ SMTP no revierte la reserva; la operación devuelve éxito con el mensaje
 Para la demo configure Papercut en `localhost:25` o complete las claves SMTP del `App.config`.
 Una estadía de N noches genera **un solo** correo con el total.
 
+### Correo con Gmail
+
+El `App.config` trae la configuración de Papercut (`localhost:25`). Para enviar por Gmail:
+
+1. Active la verificación en 2 pasos de la cuenta y cree una *contraseña de aplicación* en
+   myaccount.google.com/apppasswords (la contraseña normal no sirve).
+2. Copie `src/smtp.secrets.config.ejemplo` a `src/ReservasHotel.UI/smtp.secrets.config` y complete
+   la cuenta y la contraseña de aplicación. Git ignora ese archivo, así que la clave no se sube.
+3. Recompile (F5).
+4. Reserve con un cliente cuyo correo sea real: los `@gestion.test` de prueba no reciben nada.
+
+Si el envío falla, el mensaje de la app indica el motivo y el detalle queda en `logs/correo.log`.
+
 ## 8. Reglas ya implementadas que la UI no debe duplicar
 
 - Cliente solo opera sus reservas; el filtro se aplica en la BL.

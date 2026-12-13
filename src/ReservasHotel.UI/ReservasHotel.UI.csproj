@@ -31,4 +31,10 @@
     <ProjectReference Include="..\ReservasHotel.BL\ReservasHotel.BL.csproj" />
   </ItemGroup>
 
+  <!-- Credenciales SMTP locales (ignoradas por git). Ver smtp.secrets.config.ejemplo. -->
+  <ItemGroup>
+    <None Include="smtp.secrets.config" Condition="Exists('smtp.secrets.config')"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

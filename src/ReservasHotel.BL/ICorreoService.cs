@@ -5,6 +5,8 @@ namespace ReservasHotel.BL
 {
     public interface ICorreoService
     {
+        string UltimoError { get; }
+
         bool EnviarConfirmacion(IReadOnlyList<Reserva> reservas);
 
         bool EnviarReprogramacion(Reserva reserva);

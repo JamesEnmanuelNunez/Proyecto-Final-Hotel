@@ -136,6 +136,8 @@ namespace ReservasHotel.Tests
     {
         public bool Resultado { get; set; } = true;
 
+        public string UltimoError => Resultado ? string.Empty : "error simulado.";
+
         public int Confirmaciones { get; private set; }
 
         public bool EnviarConfirmacion(IReadOnlyList<Reserva> reservas)

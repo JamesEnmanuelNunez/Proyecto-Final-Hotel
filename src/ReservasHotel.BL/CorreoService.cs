@@ -15,6 +15,8 @@ namespace ReservasHotel.BL
     /// </summary>
     public class CorreoService : ICorreoService
     {
+        public string UltimoError { get; private set; } = string.Empty;
+
         public bool EnviarConfirmacion(IReadOnlyList<Reserva> reservas)
         {
             if (reservas == null || reservas.Count == 0)
@@ -109,7 +111,7 @@ namespace ReservasHotel.BL
             html.Append("<div style=\"font-family:Segoe UI,Arial,sans-serif;color:#1f2937;max-width:640px\">")
                 .Append("<h2 style=\"color:#0f766e;margin-bottom:4px\">").Append(Html(titulo)).Append("</h2>")
                 .Append("<p>Hola ").Append(Html(reserva.Cliente)).Append(",</p>")
-                .Append("<p>Este es el detalle de su reserva en <strong>Reservas Hotel</strong>.</p>")
+                .Append("<p>Este es el detalle de su reserva en <strong>Claria</strong>.</p>")
                 .Append("<table cellpadding=\"8\" cellspacing=\"0\" style=\"border-collapse:collapse;width:100%;font-size:14px\">")
                 .Append("<tr><td style=\"background:#f3f4f6;width:40%\"><strong>Servicio</strong></td><td>")
                 .Append(Html(reserva.Servicio)).Append("</td></tr>")
@@ -143,11 +145,14 @@ namespace ReservasHotel.BL
             return html.ToString();
         }
 
-        private static bool Enviar(string destinatario, string asunto, string cuerpoHtml)
+        private bool Enviar(string destinatario, string asunto, string cuerpoHtml)
         {
+            UltimoError = string.Empty;
+
             if (string.IsNullOrWhiteSpace(destinatario))
             {
                 Bitacora.Escribir("correo.log", "No se envió: la reserva no tiene correo de cliente.");
+                UltimoError = "el cliente no tiene correo.";
                 return false;
             }
 
@@ -156,6 +161,7 @@ namespace ReservasHotel.BL
             {
                 Bitacora.Escribir("correo.log",
                     "No se envió a " + destinatario + ": smtpHost no está configurado en App.config.");
+                UltimoError = "falta smtpHost en la configuración.";
                 return false;
             }
 
@@ -181,6 +187,7 @@ namespace ReservasHotel.BL
             {
                 Bitacora.Escribir("correo.log",
                     "No se envió a " + destinatario + ": falta correoRemitente en App.config.");
+                UltimoError = "falta correoRemitente en la configuración.";
                 return false;
             }
 
@@ -189,7 +196,7 @@ namespace ReservasHotel.BL
                 using (MailMessage mensaje = new MailMessage())
                 using (SmtpClient cliente = new SmtpClient(host, puerto))
                 {
-                    mensaje.From = new MailAddress(remitente, "Reservas Hotel");
+                    mensaje.From = new MailAddress(remitente, "Claria Reservas");
                     mensaje.To.Add(destinatario);
                     mensaje.Subject = asunto;
                     mensaje.SubjectEncoding = Encoding.UTF8;
@@ -215,8 +222,32 @@ namespace ReservasHotel.BL
             {
                 Bitacora.Escribir("correo.log",
                     "Fallo SMTP a " + destinatario + ": " + ex.Message + Environment.NewLine + ex);
+                UltimoError = Explicar(ex, host, puerto);
                 return false;
             }
+        }
+
+        private static string Explicar(Exception ex, string host, int puerto)
+        {
+            string texto = ex.ToString();
+            if (texto.IndexOf("5.7.0", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                texto.IndexOf("5.7.8", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                texto.IndexOf("Authentication", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                texto.IndexOf("Username and Password", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                return "el servidor rechazó el usuario o la contraseña de aplicación.";
+            }
+
+            if (texto.IndexOf("Failure sending mail", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                texto.IndexOf("timed out", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                texto.IndexOf("actively refused", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                texto.IndexOf("No connection", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                texto.IndexOf("No such host", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                return "no se pudo conectar a " + host + ":" + puerto + ".";
+            }
+
+            return ex.Message;
         }
 
         private static string Configuracion(string clave)

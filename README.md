@@ -162,3 +162,16 @@ debe importar `System.Data.SqlClient` ni escribir SQL.
 - [x] Solución C# compilando sin warnings (`dotnet build -c Release`: 0 errores, 0 warnings)
 - [ ] Zip sin `bin/` ni `obj/` (o enlace a este repositorio con acceso habilitado)
 - [ ] Video de 6–7 minutos con login por rol, reserva, choque bloqueado, cancelación, correo y reporte
+
+### Correo con Gmail
+
+El `App.config` trae la configuración de Papercut (`localhost:25`). Para enviar por Gmail:
+
+1. Active la verificación en 2 pasos de la cuenta y cree una *contraseña de aplicación* en
+   myaccount.google.com/apppasswords (la contraseña normal no sirve).
+2. Copie `src/smtp.secrets.config.ejemplo` a `src/ReservasHotel.UI/smtp.secrets.config` y complete
+   la cuenta y la contraseña de aplicación. Git ignora ese archivo, así que la clave no se sube.
+3. Recompile (F5).
+4. Reserve con un cliente cuyo correo sea real: los `@gestion.test` de prueba no reciben nada.
+
+Si el envío falla, el mensaje de la app indica el motivo y el detalle queda en `logs/correo.log`.

@@ -112,7 +112,7 @@ namespace ReservasHotel.BL
                 bool correo = _correo.EnviarConfirmacion(new[] { reserva });
                 string mensaje = correo
                     ? "Reserva registrada correctamente."
-                    : "Reserva registrada. El correo no se pudo enviar.";
+                    : "Reserva registrada. El correo no se pudo enviar." + MotivoCorreo();
 
                 return ResultadoOperacion.CrearExito(reserva, mensaje);
             }
@@ -234,14 +234,14 @@ namespace ReservasHotel.BL
             estadia.CorreoEnviado = _correo.EnviarConfirmacion(creadas);
             if (!estadia.CorreoEnviado)
             {
-                estadia.Advertencia = "Estadía registrada. El correo no se pudo enviar.";
+                estadia.Advertencia = "Estadía registrada. El correo no se pudo enviar." + MotivoCorreo();
             }
 
             return ResultadoOperacion.CrearExito(
                 estadia,
                 estadia.CorreoEnviado
                     ? "Estadía registrada correctamente."
-                    : "Estadía registrada. El correo no se pudo enviar.");
+                    : "Estadía registrada. El correo no se pudo enviar." + MotivoCorreo());
         }
 
         public ResultadoOperacion<Reserva> Reprogramar(int idReserva, DateTime nuevaFechaHora)
@@ -272,7 +272,7 @@ namespace ReservasHotel.BL
                     actualizada,
                     correo
                         ? "Reserva reprogramada correctamente."
-                        : "Reserva reprogramada. El correo no se pudo enviar.");
+                        : "Reserva reprogramada. El correo no se pudo enviar." + MotivoCorreo());
             }
             catch (Exception ex)
             {
@@ -309,7 +309,7 @@ namespace ReservasHotel.BL
                     actualizada,
                     correo
                         ? "Reserva cancelada. El horario quedó libre."
-                        : "Reserva cancelada. El correo no se pudo enviar.");
+                        : "Reserva cancelada. El correo no se pudo enviar." + MotivoCorreo());
             }
             catch (Exception ex)
             {
@@ -511,6 +511,12 @@ namespace ReservasHotel.BL
             }
 
             return fallidas;
+        }
+
+        private string MotivoCorreo()
+        {
+            string motivo = _correo.UltimoError;
+            return string.IsNullOrWhiteSpace(motivo) ? string.Empty : " Motivo: " + motivo;
         }
     }
 }
