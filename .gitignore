@@ -28,10 +28,8 @@ App.config.local
 Thumbs.db
 .DS_Store
 
-# --- Documentación local y archivos de asistentes (no se suben) ---
+# --- Documentación local (no se sube) ---
 *.md
-CLAUDE*
-.claude/
 
 # --- Referencias de diseño (solo local) ---
 referencia/
