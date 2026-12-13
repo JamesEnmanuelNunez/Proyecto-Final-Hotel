@@ -27,3 +27,8 @@ App.config.local
 # --- Sistema ---
 Thumbs.db
 .DS_Store
+
+# --- Documentación local y archivos de asistentes (no se suben) ---
+*.md
+CLAUDE*
+.claude/

@@ -35,6 +35,7 @@ namespace ReservasHotel.UI
             this.lblTituloBarras = new System.Windows.Forms.Label();
             this.panelEstados = new ReservasHotel.UI.Controles.PanelRedondeado();
             this.tablaEstados = new System.Windows.Forms.TableLayoutPanel();
+            this.chartEstados = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.cajaConfirmadas = new ReservasHotel.UI.Controles.PanelRedondeado();
             this.lblEstConfirmadasPorcentaje = new System.Windows.Forms.Label();
             this.lblEstConfirmadasCantidad = new System.Windows.Forms.Label();
@@ -73,6 +74,7 @@ namespace ReservasHotel.UI
             this.lblDesde = new ReservasHotel.UI.Controles.EtiquetaCampo();
             this.encabezado = new ReservasHotel.UI.Controles.EncabezadoModulo();
             this.botonExportar = new ReservasHotel.UI.Controles.Boton();
+            ((System.ComponentModel.ISupportInitialize)(this.chartEstados)).BeginInit();
             this.panelCuerpo.SuspendLayout();
             this.panelGrid.SuspendLayout();
             this.marcoGrid.SuspendLayout();
@@ -195,7 +197,7 @@ namespace ReservasHotel.UI
             this.tablaGraficos.Name = "tablaGraficos";
             this.tablaGraficos.RowCount = 1;
             this.tablaGraficos.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tablaGraficos.Size = new System.Drawing.Size(999, 320);
+            this.tablaGraficos.Size = new System.Drawing.Size(999, 520);
             this.tablaGraficos.TabIndex = 4;
             this.tablaGraficos.Controls.Add(this.panelBarras, 0, 0);
             this.tablaGraficos.Controls.Add(this.panelEstados, 1, 0);
@@ -233,7 +235,7 @@ namespace ReservasHotel.UI
             this.lblSubBarras.Name = "lblSubBarras";
             this.lblSubBarras.Size = new System.Drawing.Size(400, 20);
             this.lblSubBarras.TabIndex = 1;
-            this.lblSubBarras.Text = "Distribución de ingresos acumulados por espacio reservable";
+            this.lblSubBarras.Text = "Gráfico de barras: ingresos acumulados por espacio reservable";
             this.lblSubBarras.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             //
             // lblTituloBarras
@@ -254,6 +256,7 @@ namespace ReservasHotel.UI
             this.panelEstados.Padding = new System.Windows.Forms.Padding(24, 92, 24, 24);
             this.panelEstados.TabIndex = 1;
             this.panelEstados.Controls.Add(this.tablaEstados);
+            this.panelEstados.Controls.Add(this.chartEstados);
             this.panelEstados.Controls.Add(this.lblSubEstados);
             this.panelEstados.Controls.Add(this.lblTituloEstados);
             //
@@ -272,6 +275,15 @@ namespace ReservasHotel.UI
             this.tablaEstados.Controls.Add(this.cajaConfirmadas, 0, 0);
             this.tablaEstados.Controls.Add(this.cajaCompletadas, 0, 1);
             this.tablaEstados.Controls.Add(this.cajaCanceladas, 0, 2);
+            //
+            // chartEstados
+            //
+            this.chartEstados.BackColor = ReservasHotel.UI.Controles.Paleta.Superficie;
+            this.chartEstados.BorderlineDashStyle = System.Windows.Forms.DataVisualization.Charting.ChartDashStyle.NotSet;
+            this.chartEstados.Dock = System.Windows.Forms.DockStyle.Top;
+            this.chartEstados.Name = "chartEstados";
+            this.chartEstados.Size = new System.Drawing.Size(368, 200);
+            this.chartEstados.TabIndex = 3;
             //
             // cajaConfirmadas
             //
@@ -679,6 +691,7 @@ namespace ReservasHotel.UI
             this.Text = "Reportes";
             this.Controls.Add(this.panelCuerpo);
             this.Controls.Add(this.encabezado);
+            ((System.ComponentModel.ISupportInitialize)(this.chartEstados)).EndInit();
             this.panelCuerpo.ResumeLayout(false);
             this.panelGrid.ResumeLayout(false);
             this.marcoGrid.ResumeLayout(false);
@@ -720,6 +733,7 @@ namespace ReservasHotel.UI
         private System.Windows.Forms.Label lblTituloBarras;
         private ReservasHotel.UI.Controles.PanelRedondeado panelEstados;
         private System.Windows.Forms.TableLayoutPanel tablaEstados;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartEstados;
         private ReservasHotel.UI.Controles.PanelRedondeado cajaConfirmadas;
         private System.Windows.Forms.Label lblEstConfirmadasPorcentaje;
         private System.Windows.Forms.Label lblEstConfirmadasCantidad;

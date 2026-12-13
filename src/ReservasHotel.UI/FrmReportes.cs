@@ -8,6 +8,7 @@ using System.Text;
 using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
 using ReservasHotel.BL;
 using ReservasHotel.Entities;
 using ReservasHotel.UI.Controles;
@@ -32,11 +33,53 @@ namespace ReservasHotel.UI
             ConfigurarEncabezado();
             ConfigurarFiltros();
             ConfigurarGrid();
+            ConfigurarGraficoEstados();
             encabezado.Acciones.Controls.Add(botonExportar);
 
             botonExportar.Click += AlExportar;
             botonGenerar.Click += delegate { Generar(); };
             botonLimpiar.Click += AlLimpiar;
+        }
+
+        private void ConfigurarGraficoEstados()
+        {
+            chartEstados.BackColor = Paleta.Superficie;
+            chartEstados.BorderlineDashStyle = ChartDashStyle.NotSet;
+            chartEstados.BorderlineWidth = 0;
+
+            ChartArea area = new ChartArea("estados");
+            area.BackColor = Color.Transparent;
+            area.BorderDashStyle = ChartDashStyle.NotSet;
+            area.ShadowOffset = 0;
+            chartEstados.ChartAreas.Add(area);
+
+            Series serie = new Series("Estados")
+            {
+                ChartType = SeriesChartType.Doughnut,
+                ChartArea = "estados",
+                IsValueShownAsLabel = false,
+                Label = "#PERCENT{P0}",
+                LabelForeColor = Paleta.Texto,
+                Font = Tipografia.EtiquetaPequena,
+                BorderColor = Paleta.Superficie,
+                BorderWidth = Dpi.Escalar(chartEstados, 2),
+                ShadowOffset = 0,
+                LegendText = "#VALX (#VALY)",
+                Legend = "leyenda"
+            };
+            serie["DoughnutRadius"] = "55";
+            serie["PieLabelStyle"] = "Inside";
+            chartEstados.Series.Add(serie);
+
+            Legend leyenda = new Legend("leyenda")
+            {
+                Docking = Docking.Right,
+                Alignment = StringAlignment.Center,
+                Font = Tipografia.TextoPequeno,
+                ForeColor = Paleta.TextoSecundario,
+                BackColor = Color.Transparent
+            };
+            chartEstados.Legends.Add(leyenda);
         }
 
         private void ConfigurarEncabezado()
@@ -224,10 +267,32 @@ namespace ReservasHotel.UI
                 .OrderByDescending(d => d.Ingreso)
                 .Select(d => new KeyValuePair<string, decimal>(d.Clave, d.Ingreso)));
 
+            chartEstados.Visible = hayDatos;
+            Series dona = chartEstados.Series["Estados"];
+            dona.Points.Clear();
+            if (hayDatos)
+            {
+                foreach (DatoAgrupado d in reporte.ReservasPorEstado.Where(x => x.Cantidad > 0))
+                {
+                    int i = dona.Points.AddXY(d.Clave, d.Cantidad);
+                    dona.Points[i].Color = ColorEstado(d.Clave);
+                }
+            }
+
             lblSubEstados.Text = "Desglose de " + (resumen.Total == 1 ? "la reserva registrada" : "las " + resumen.Total + " reservas registradas");
             MostrarEstado(lblEstConfirmadasCantidad, lblEstConfirmadasPorcentaje, resumen.Confirmadas, resumen.Total);
             MostrarEstado(lblEstCompletadasCantidad, lblEstCompletadasPorcentaje, resumen.Completadas, resumen.Total);
             MostrarEstado(lblEstCanceladasCantidad, lblEstCanceladasPorcentaje, resumen.Canceladas, resumen.Total);
+        }
+
+        private static Color ColorEstado(string estado)
+        {
+            switch (estado)
+            {
+                case "Confirmada": return Paleta.Secundario;
+                case "Completada": return Paleta.Primario;
+                default: return Paleta.Error;
+            }
         }
 
         private static void MostrarEstado(Label cantidad, Label porcentaje, int valor, int total)

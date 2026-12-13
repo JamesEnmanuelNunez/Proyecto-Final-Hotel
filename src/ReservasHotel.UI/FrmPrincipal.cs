@@ -46,6 +46,13 @@ namespace ReservasHotel.UI
             // La BL vuelve a validar el rol en cada operación; esto solo oculta lo que no aplica.
             navHabitaciones.Visible = admin;
             navUsuarios.Visible = admin;
+
+            if (!admin)
+            {
+                navReportes.Visible = false;
+                navReservas.Text = "Mis reservas";
+                lblSubtituloMarca.Text = "Portal del huésped";
+            }
         }
 
         private void ConfigurarEventos()
@@ -65,7 +72,7 @@ namespace ReservasHotel.UI
                 return;
             }
 
-            bool soloAdmin = clave == "Habitaciones" || clave == "Usuarios";
+            bool soloAdmin = clave == "Habitaciones" || clave == "Usuarios" || clave == "Reportes";
             if (soloAdmin && !SesionActual.Instancia.EsAdministrador)
             {
                 Mensajes.Aviso(this, "Solo el administrador puede acceder a este módulo.");
@@ -89,7 +96,7 @@ namespace ReservasHotel.UI
                     break;
                 default:
                     clave = "Inicio";
-                    nuevo = new FrmInicio();
+                    nuevo = SesionActual.Instancia.EsAdministrador ? (FrmModulo)new FrmInicio() : new FrmInicioCliente();
                     break;
             }
 
